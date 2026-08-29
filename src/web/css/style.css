@@ -2,7 +2,6 @@
    QuickCuts Barbershop - Main Stylesheet
    ========================================================================== */
 
-/* --- 1. CSS Variables & Reset --- */
 :root {
     --primary-color: #2c3e50;
     --secondary-color: #e74c3c;
@@ -12,11 +11,7 @@
     --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
     font-family: var(--font-main);
@@ -25,7 +20,7 @@ body {
     line-height: 1.6;
 }
 
-/* --- 2. Navigation Bar --- */
+/* --- Navigation Bar --- */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -37,34 +32,12 @@ body {
     z-index: 100;
 }
 
-.logo-container {
-    display: flex;
-    align-items: center;
-    color: var(--text-light);
-}
+.logo-container { display: flex; align-items: center; color: var(--text-light); }
+.logo-container h1 { font-size: 1.5rem; letter-spacing: 1px; }
 
-.logo-container h1 {
-    font-size: 1.5rem;
-    letter-spacing: 1px;
-}
-
-.nav-links {
-    list-style: none;
-    display: flex;
-    gap: 1.5rem;
-    align-items: center;
-}
-
-.nav-links a {
-    color: var(--text-light);
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.3s;
-}
-
-.nav-links a:hover, .nav-links a.active {
-    color: var(--secondary-color);
-}
+.nav-links { list-style: none; display: flex; gap: 1.5rem; align-items: center; }
+.nav-links a { color: var(--text-light); text-decoration: none; font-weight: 500; transition: color 0.3s; }
+.nav-links a:hover { color: var(--secondary-color); }
 
 .btn-sso {
     background-color: var(--secondary-color);
@@ -72,13 +45,9 @@ body {
     border-radius: 4px;
     font-weight: bold;
 }
+.btn-sso:hover { background-color: #c0392b; color: white !important; }
 
-.btn-sso:hover {
-    background-color: #c0392b;
-    color: white !important;
-}
-
-/* --- 3. Hero Section --- */
+/* --- Hero Section --- */
 .hero-section {
     background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
     height: 60vh;
@@ -90,15 +59,8 @@ body {
     padding: 0 20px;
 }
 
-.hero-content h2 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-}
-
-.hero-content p {
-    font-size: 1.2rem;
-    margin-bottom: 2rem;
-}
+.hero-content h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+.hero-content p { font-size: 1.2rem; margin-bottom: 2rem; }
 
 .btn-primary {
     background-color: var(--secondary-color);
@@ -108,24 +70,12 @@ body {
     border-radius: 5px;
     font-size: 1.1rem;
     font-weight: bold;
-    transition: background 0.3s;
 }
+.btn-primary:hover { background-color: #c0392b; }
 
-.btn-primary:hover {
-    background-color: #c0392b;
-}
-
-/* --- 4. Services Section (Grid) --- */
-.services-section {
-    padding: 4rem 5%;
-    text-align: center;
-}
-
-.services-section h3 {
-    font-size: 2rem;
-    margin-bottom: 2rem;
-    color: var(--primary-color);
-}
+/* --- Services Section --- */
+.services-section { padding: 4rem 5%; text-align: center; }
+.services-section h3 { font-size: 2rem; margin-bottom: 2rem; color: var(--primary-color); }
 
 .services-grid {
     display: grid;
@@ -138,28 +88,11 @@ body {
     padding: 2rem;
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    transition: transform 0.3s;
 }
+.service-card h4 { font-size: 1.3rem; margin-bottom: 1rem; color: var(--primary-color); }
+.service-card .price { display: block; margin-top: 1rem; font-size: 1.5rem; font-weight: bold; color: var(--secondary-color); }
 
-.service-card:hover {
-    transform: translateY(-5px);
-}
-
-.service-card h4 {
-    font-size: 1.3rem;
-    margin-bottom: 1rem;
-    color: var(--primary-color);
-}
-
-.service-card .price {
-    display: block;
-    margin-top: 1rem;
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: var(--secondary-color);
-}
-
-/* --- 5. Booking Form Section --- */
+/* --- Booking Form Section --- */
 .booking-section {
     background-color: white;
     padding: 4rem 5%;
@@ -168,63 +101,21 @@ body {
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
+.booking-section h3 { text-align: center; font-size: 2rem; margin-bottom: 2rem; color: var(--primary-color); }
 
-.booking-section h3 {
-    text-align: center;
-    font-size: 2rem;
-    margin-bottom: 2rem;
-    color: var(--primary-color);
-}
-
-.form-group {
-    margin-bottom: 1.5rem;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: bold;
-}
-
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
 .form-group select, .form-group input {
-    width: 100%;
-    padding: 0.8rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 1rem;
+    width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem;
 }
 
 .btn-submit {
-    width: 100%;
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    padding: 1rem;
-    font-size: 1.1rem;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background 0.3s;
+    width: 100%; background-color: var(--primary-color); color: white; border: none;
+    padding: 1rem; font-size: 1.1rem; border-radius: 4px; cursor: pointer;
 }
+.btn-submit:hover { background-color: var(--secondary-color); }
 
-.btn-submit:hover {
-    background-color: var(--secondary-color);
-}
-
-/* --- 6. Contact & Footer --- */
-.contact-section {
-    text-align: center;
-    padding: 3rem 5%;
-    background-color: var(--primary-color);
-    color: white;
-}
-
-.contact-details p {
-    margin: 0.5rem 0;
-}
-
-footer {
-    text-align: center;
-    padding: 1.5rem;
-    background-color: #1a252f;
-    color: #bdc3c7;
-}
+/* --- Contact & Footer --- */
+.contact-section { text-align: center; padding: 3rem 5%; background-color: var(--primary-color); color: white; }
+.contact-details p { margin: 0.5rem 0; }
+footer { text-align: center; padding: 1.5rem; background-color: #1a252f; color: #bdc3c7; }
