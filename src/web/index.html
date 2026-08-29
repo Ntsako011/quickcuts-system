@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="QuickCuts Barbershop Online Appointment and Customer Management System">
+    <meta name="author" content="Ntsako Nkosi - CODECRAFTERS">
+    <title>QuickCuts Barbershop | Premium Grooming Pretoria</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Main Navigation Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo-container">
+                <img src="images/logo.png" alt="QuickCuts Barbershop Logo" class="logo">
+                <h1>QuickCuts</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#booking">Book Online</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="login.html" class="btn-sso">Client Login (SSO)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h2>Precision Grooming &amp; Quality Barbering</h2>
+                <p>Schedule your next haircut, fade, or beard trim in Pretoria quickly and conveniently online.</p>
+                <a href="#booking" class="btn-primary">Book Appointment Now</a>
+            </div>
+        </section>
+
+        <!-- Grooming Services Catalog -->
+        <section id="services" class="services-section">
+            <h3>Our Premium Grooming Services</h3>
+            <div class="services-grid">
+                <article class="service-card">
+                    <h4>Executive Haircut</h4>
+                    <p>Precision haircut, skin fade, and styling tailored to your personal preference.</p>
+                    <span class="price">R180.00</span>
+                </article>
+                <article class="service-card">
+                    <h4>Beard Trim &amp; Sculpt</h4>
+                    <p>Detailed razor line-up, hot oil treatment, and professional beard shaping.</p>
+                    <span class="price">R120.00</span>
+                </article>
+                <article class="service-card">
+                    <h4>Full Royal Combo</h4>
+                    <p>Complete executive haircut, beard sculpt, facial scrub, and hot towel treatment.</p>
+                    <span class="price">R270.00</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- Online Reservation Form Section -->
+        <section id="booking" class="booking-section">
+            <h3>Online Reservation Portal</h3>
+            <form action="#" method="post" class="booking-form">
+                <div class="form-group">
+                    <label for="service-select">Select Grooming Service:</label>
+                    <select id="service-select" name="service" required>
+                        <option value="">-- Choose a Service --</option>
+                        <option value="haircut">Executive Haircut (R180.00)</option>
+                        <option value="beard">Beard Trim &amp; Sculpt (R120.00)</option>
+                        <option value="combo">Full Royal Combo (R270.00)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="barber-select">Select Preferred Barber:</label>
+                    <select id="barber-select" name="barber" required>
+                        <option value="">-- Any Available Barber --</option>
+                        <option value="barber-thabo">Thabo (Fade Specialist)</option>
+                        <option value="barber-sipho">Sipho (Beard Master)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointment-date">Select Date:</label>
+                    <input type="date" id="appointment-date" name="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointment-time">Select Preferred Time Slot:</label>
+                    <select id="appointment-time" name="time" required>
+                        <option value="">-- Available Time Slots --</option>
+                        <option value="09:00">09:00 AM</option>
+                        <option value="10:30">10:30 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="14:00">14:00 PM</option>
+                        <option value="15:30">15:30 PM</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">Confirm Reservation via SSO</button>
+            </form>
+        </section>
+
+        <!-- Contact & Operating Hours Section -->
+        <section id="contact" class="contact-section">
+            <h3>Barbershop Location &amp; Hours</h3>
+            <div class="contact-details">
+                <p><strong>Address:</strong> 123 Church Street, Pretoria Central, South Africa</p>
+                <p><strong>Operating Hours:</strong> Monday – Saturday: 08:00 AM – 18:00 PM</p>
+                <p><strong>Email Enquiries:</strong> info@quickcuts.co.za</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Area -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 QuickCuts Appointment System. Developed by Team CODECRAFTERS.</p>
+            <p>XISD6329 Work-Integrated Learning | The Independent Institute of Education</p>
+        </div>
+    </footer>
+
+</body>
+</html>
