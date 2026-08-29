@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickCuts | Admin Operations Console</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a14;
+            --bg-card: rgba(26, 26, 46, 0.7);
+            --bg-sidebar: #060610;
+            --primary: #e74c3c;
+            --primary-glow: rgba(231, 76, 60, 0.4);
+            --accent-green: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --text-main: #f8fafc;
+            --text-muted: #64748b;
+            --border-subtle: rgba(255, 255, 255, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 280px;
+            min-height: 100vh;
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border-subtle);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            z-index: 50;
+            overflow-y: auto;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .sidebar-brand-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .sidebar-brand h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            color: var(--text-main);
+        }
+
+        .sidebar-brand span {
+            display: block;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        .sidebar-section-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            margin-top: 1.5rem;
+            font-weight: 700;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.4rem;
+        }
+
+        .sidebar-menu a {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .sidebar-menu a:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .sidebar-menu a.active {
+            color: var(--text-main);
+            background: rgba(231, 76, 60, 0.12);
+        }
+
+        .sidebar-menu a.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 24px;
+            background: var(--primary);
+            border-radius: 0 3px 3px 0;
+        }
+
+        .menu-icon {
+            font-size: 1.1rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .menu-badge {
+            margin-left: auto;
+            background: var(--primary);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 50px;
+        }
+
+        .sidebar-footer {
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #e74c3c, #d4a853);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .admin-info h5 {
+            font-size: 0.85rem;
+            color: var(--text-main);
+        }
+
+        .admin-info span {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .btn-logout {
+            width: 100%;
+            background: rgba(239, 68, 68, 0.08);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            padding: 0.7rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-logout:hover {
+            background: #ef4444;
+            color: white;
+            border-color: #ef4444;
+            box-shadow: 0 4px 20px rgba(239, 68, 68, 0.3);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem 2.5rem;
+            overflow-y: auto;
+            min-height: 100vh;
+        }
+
+        /* ===== TOP HEADER BAR ===== */
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2.5rem;
+        }
+
+        .header-bar h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header-bar .header-subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-green);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-green);
+            box-shadow: 0 0 8px var(--accent-green);
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .current-time {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        /* ===== ANALYTICS GRID ===== */
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .metric-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-subtle);
+            padding: 1.5rem;
+            border-radius: 16px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            border-radius: 2px;
+        }
+
+        .metric-card:nth-child(1)::before { background: var(--primary); }
+        .metric-card:nth-child(2)::before { background: var(--accent-green); }
+        .metric-card:nth-child(3)::before { background: var(--accent-amber); }
+        .metric-card:nth-child(4)::before { background: var(--accent-blue); }
+
+        .metric-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .metric-header span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .metric-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .metric-card:nth-child(1) .metric-icon { background: rgba(231, 76, 60, 0.15); }
+        .metric-card:nth-child(2) .metric-icon { background: rgba(16, 185, 129, 0.15); }
+        .metric-card:nth-child(3) .metric-icon { background: rgba(245, 158, 11, 0.15); }
+        .metric-card:nth-child(4) .metric-icon { background: rgba(59, 130, 246, 0.15); }
+
+        .metric-card h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .metric-card:nth-child(1) h3 { color: var(--primary); }
+        .metric-card:nth-child(2) h3 { color: var(--accent-green); }
+        .metric-card:nth-child(3) h3 { color: var(--accent-amber); }
+        .metric-card:nth-child(4) h3 { color: var(--accent-blue); }
+
+        .trend {
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .trend-up { color: var(--accent-green); }
+        .trend-warning { color: var(--accent-amber); }
+        .trend-neutral { color: var(--text-muted); }
+
+        /* ===== DATA LAYOUT (Two Column) ===== */
+        .data-layout {
+            display: grid;
+            grid-template-columns: 5fr 2fr;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .panel-box {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .panel-header h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .panel-header-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-panel {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-panel:hover {
+            color: var(--text-main);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-panel.active {
+            background: rgba(231, 76, 60, 0.12);
+            color: var(--primary);
+            border-color: rgba(231, 76, 60, 0.3);
+        }
+
+        /* ===== BOOKINGS TABLE ===== */
+        .bookings-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .bookings-table th {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+        }
+
+        .bookings-table td {
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            font-size: 0.88rem;
+        }
+
+        .bookings-table tbody tr {
+            transition: background 0.2s;
+        }
+
+        .bookings-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .client-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .client-mini-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.7rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-confirmed {
+            background: rgba(16, 185, 129, 0.12);
+            color: #10b981;
+        }
+
+        .badge-pending {
+            background: rgba(245, 158, 11, 0.12);
+            color: #f59e0b;
+        }
+
+        .badge-cancelled {
+            background: rgba(239, 68, 68, 0.12);
+            color: #ef4444;
+        }
+
+        .action-btn-group {
+            display: flex;
+            gap: 6px;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .action-btn.btn-approve {
+            border-color: rgba(16, 185, 129, 0.3);
+            color: var(--accent-green);
+        }
+
+        .action-btn.btn-approve:hover {
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .action-btn.btn-cancel {
+            border-color: rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+
+        .action-btn.btn-cancel:hover {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        /* ===== BARBER STATUS PANEL ===== */
+        .barber-list {
+            list-style: none;
+        }
+
+        .barber-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .barber-item:last-child {
+            border-bottom: none;
+        }
+
+        .barber-info-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .barber-mini-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .barber-info h5 {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            margin-bottom: 1px;
+        }
+
+        .barber-info span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .barber-stats {
+            text-align: right;
+            margin-right: 12px;
+        }
+
+        .barber-stats .cuts-today {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .barber-stats .cuts-label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #334155;
+            transition: 0.3s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--accent-green);
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+
+        /* ===== SECONDARY ROW ===== */
+        .secondary-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* ===== REVENUE CHART PLACEHOLDER ===== */
+        .chart-container {
+            position: relative;
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            padding: 0 0.5rem;
+        }
+
+        .chart-bar-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chart-bar {
+            width: 100%;
+            border-radius: 6px 6px 0 0;
+            transition: all 0.5s ease;
+            position: relative;
+            min-height: 10px;
+        }
+
+        .chart-bar:hover {
+            filter: brightness(1.3);
+            transform: scaleY(1.02);
+            transform-origin: bottom;
+        }
+
+        .chart-bar-label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .chart-bar-value {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .chart-bar:hover .chart-bar-value {
+            opacity: 1;
+            color: var(--text-main);
+        }
+
+        /* ===== RECENT ACTIVITY ===== */
+        .activity-list {
+            list-style: none;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 14px;
+            padding: 0.9rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            align-items: flex-start;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+
+        .dot-green { background: var(--accent-green); box-shadow: 0 0 6px rgba(16, 185, 129, 0.4); }
+        .dot-amber { background: var(--accent-amber); box-shadow: 0 0 6px rgba(245, 158, 11, 0.4); }
+        .dot-red { background: var(--primary); box-shadow: 0 0 6px rgba(231, 76, 60, 0.4); }
+        .dot-blue { background: var(--accent-blue); box-shadow: 0 0 6px rgba(59, 130, 246, 0.4); }
+
+        .activity-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .activity-text strong {
+            color: var(--text-main);
+        }
+
+        .activity-time {
+            font-size: 0.7rem;
+            color: #475569;
+            margin-top: 2px;
+        }
+
+        /* ===== QUICK ACTIONS BAR ===== */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .quick-action-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 1.2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-main);
+            text-decoration: none;
+            display: block;
+        }
+
+        .quick-action-btn:hover {
+            transform: translateY(-3px);
+            border-color: rgba(231, 76, 60, 0.2);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .quick-action-btn .qa-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .quick-action-btn .qa-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* ===== MOBILE SIDEBAR TOGGLE ===== */
+        .mobile-sidebar-toggle {
+            display: none;
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 60;
+            background: var(--primary);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .analytics-grid { grid-template-columns: repeat(2, 1fr); }
+            .quick-actions { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 968px) {
+            .data-layout { grid-template-columns: 1fr; }
+            .secondary-row { grid-template-columns: 1fr; }
+
+            .mobile-sidebar-toggle { display: block; }
+
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s;
+            }
+
+            .sidebar.open { transform: translateX(0); }
+
+            .main-content {
+                margin-left: 0;
+                padding: 2rem 1.5rem;
+                padding-top: 4rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .analytics-grid { grid-template-columns: 1fr; }
+            .quick-actions { grid-template-columns: 1fr; }
+            .header-bar { flex-direction: column; gap: 1rem; }
+            .header-actions { flex-wrap: wrap; }
+            .bookings-table { font-size: 0.8rem; }
+            .bookings-table th, .bookings-table td { padding: 0.6rem 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mobile Sidebar Button -->
+    <button class="mobile-sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">☰</button>
+
+    <!-- Admin Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div>
+            <div class="sidebar-brand">
+                <div class="sidebar-brand-icon">✂️</div>
+                <div>
+                    <h2>QUICKCUTS</h2>
+                    <span>Operations Console</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section-label">Main</div>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active"><span class="menu-icon">📊</span> Dashboard</a></li>
+                <li>
+                    <a href="#"><span class="menu-icon">📅</span> Appointments <span class="menu-badge" id="pendingBadge">0</span></a>
+                </li>
+                <li><a href="#"><span class="menu-icon">👥</span> Client Database</a></li>
+            </ul>
+
+            <div class="sidebar-section-label">Management</div>
+            <ul class="sidebar-menu">
+                <li><a href="#"><span class="menu-icon">💈</span> Barber Hub</a></li>
+                <li><a href="#"><span class="menu-icon">💰</span> Revenue Analytics</a></li>
+                <li><a href="#"><span class="menu-icon">📦</span> Inventory</a></li>
+            </ul>
+
+            <div class="sidebar-section-label">System</div>
+            <ul class="sidebar-menu">
+                <li><a href="#"><span class="menu-icon">⚙️</span> Settings</a></li>
+                <li><a href="#"><span class="menu-icon">🔔</span> Notifications</a></li>
+                <li><a href="#"><span class="menu-icon">📋</span> Audit Logs</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="admin-profile">
+                <div class="admin-avatar">NK</div>
+                <div class="admin-info">
+                    <h5>Ntsako Nkosi</h5>
+                    <span>Super Administrator</span>
+                </div>
+            </div>
+            <button class="btn-logout" onclick="lockConsole()">
+                🔒 Lock Console & Exit
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Header -->
+        <header class="header-bar">
+            <div>
+                <h1>Command Center</h1>
+                <p class="header-subtitle">Real-time operations dashboard — all systems nominal</p>
+            </div>
+            <div class="header-actions">
+                <div class="current-time" id="liveClock">00:00:00</div>
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    ONLINE
+                </div>
+            </div>
+        </header>
+
+        <!-- Quick Action Buttons -->
+        <section class="quick-actions">
+            <a href="#" class="quick-action-btn" onclick="showNotification('New Walk-In', 'Walk-in client form opened')">
+                <div class="qa-icon">🚶</div>
+                <div class="qa-label">New Walk-In</div>
+            </a>
+            <a href="#" class="quick-action-btn" onclick="showNotification('Manual Booking', 'Booking form ready')">
+                <div class="qa-icon">📝</div>
+                <div class="qa-label">Manual Booking</div>
+            </a>
+            <a href="#" class="quick-action-btn" onclick="exportData()">
+                <div class="qa-icon">📤</div>
+                <div class="qa-label">Export Data</div>
+            </a>
+            <a href="#" class="quick-action-btn" onclick="showNotification('Day Closed', 'End-of-day report generated')">
+                <div class="qa-icon">🏁</div>
+                <div class="qa-label">Close Day</div>
+            </a>
+        </section>
+
+        <!-- Analytics Cards -->
+        <section class="analytics-grid">
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span>Today's Revenue</span>
+                    <div class="metric-icon">💰</div>
+                </div>
+                <h3 id="todayRevenue">R0.00</h3>
+                <span class="trend trend-up">↑ 14.2% vs yesterday</span>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span>Completed Cuts</span>
+                    <div class="metric-icon">✅</div>
+                </div>
+                <h3 id="completedCuts">0</h3>
+                <span class="trend trend-up">↑ Peak performance</span>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span>Pending Bookings</span>
+                    <div class="metric-icon">⏳</div>
+                </div>
+                <h3 id="pendingCount">0</h3>
+                <span class="trend trend-warning">⚠ Manual review needed</span>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span>Active Barbers</span>
+                    <div class="metric-icon">💈</div>
+                </div>
+                <h3 id="activeBarbers">3 / 4</h3>
+                <span class="trend trend-neutral">Optimal roster</span>
+            </div>
+        </section>
+
+        <!-- Main Data Panels -->
+        <div class="data-layout">
+
+            <!-- Left: Bookings Table -->
+            <section class="panel-box">
+                <div class="panel-header">
+                    <h4>📋 Live Booking Schedule</h4>
+                    <div class="panel-header-actions">
+                        <button class="btn-panel active">Today</button>
+                        <button class="btn-panel">This Week</button>
+                        <button class="btn-panel">All</button>
+                    </div>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table class="bookings-table">
+                        <thead>
+                            <tr>
+                                <th>Client</th>
+                                <th>Barber</th>
+                                <th>Time</th>
+                                <th>Service</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsTableBody">
+                            <!-- Rows populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <p id="noBookingsMsg" style="text-align: center; color: var(--text-muted); padding: 2rem; display: none;">No bookings found. Bookings made on the main site will appear here.</p>
+            </section>
+
+            <!-- Right: Barber Status -->
+            <section class="panel-box">
+                <div class="panel-header">
+                    <h4>💈 Barber Status</h4>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 1rem;">Toggle availability in real-time</p>
+
+                <ul class="barber-list">
+                    <li class="barber-item">
+                        <div class="barber-info-row">
+                            <div class="barber-mini-avatar" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">TN</div>
+                            <div class="barber-info">
+                                <h5>Thabo Nkosi</h5>
+                                <span>Fade Specialist</span>
+                            </div>
+                        </div>
+                        <div class="barber-stats">
+                            <div class="cuts-today">6</div>
+                            <div class="cuts-label">Cuts Today</div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked onchange="updateBarberCount()">
+                            <span class="slider"></span>
+                        </label>
+                    </li>
+
+                    <li class="barber-item">
+                        <div class="barber-info-row">
+                            <div class="barber-mini-avatar" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">SK</div>
+                            <div class="barber-info">
+                                <h5>Sipho Khumalo</h5>
+                                <span>Beard Master</span>
+                            </div>
+                        </div>
+                        <div class="barber-stats">
+                            <div class="cuts-today">4</div>
+                            <div class="cuts-label">Cuts Today</div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked onchange="updateBarberCount()">
+                            <span class="slider"></span>
+                        </label>
+                    </li>
+
+                    <li class="barber-item">
+                        <div class="barber-info-row">
+                            <div class="barber-mini-avatar" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">DZ</div>
+                            <div class="barber-info">
+                                <h5>Dumisani Zulu</h5>
+                                <span>Creative Stylist</span>
+                            </div>
+                        </div>
+                        <div class="barber-stats">
+                            <div class="cuts-today">3</div>
+                            <div class="cuts-label">Cuts Today</div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked onchange="updateBarberCount()">
+                            <span class="slider"></span>
+                        </label>
+                    </li>
+
+                    <li class="barber-item">
+                        <div class="barber-info-row">
+                            <div class="barber-mini-avatar" style="background: linear-gradient(135deg, #f59e0b, #d97706);">LM</div>
+                            <div class="barber-info">
+                                <h5>Lerato Mokoena</h5>
+                                <span>All-Round Pro</span>
+                            </div>
+                        </div>
+                        <div class="barber-stats">
+                            <div class="cuts-today">0</div>
+                            <div class="cuts-label">Cuts Today</div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" onchange="updateBarberCount()">
+                            <span class="slider"></span>
+                        </label>
+                    </li>
+                </ul>
+            </section>
+        </div>
+
+        <!-- Secondary Data Row -->
+        <div class="secondary-row">
+
+            <!-- Weekly Revenue Chart -->
+            <section class="panel-box">
+                <div class="panel-header">
+                    <h4>📈 Weekly Revenue Overview</h4>
+                    <span style="color: var(--accent-green); font-size: 0.8rem; font-weight: 700;">+18.4% this week</span>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar" style="height: 60%; background: linear-gradient(to top, rgba(231,76,60,0.3), rgba(231,76,60,0.7));">
+                            <span class="chart-bar-value">R1,820</span>
+                        </div>
+                        <span class="chart-bar-label">Mon</span>
+                    </div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar" style="height: 75%; background: linear-gradient(to top, rgba(231,76,60,0.3), rgba(231,76,60,0.7));">
+                            <span class="chart-bar-value">R2,340</span>
+                        </div>
+                        <span class="chart-bar-label">Tue</span>
+                    </div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar" style="height: 50%; background: linear-gradient(to top, rgba(231,76,60,0.3), rgba(231,76,60,0.7));">
+                            <span class="chart-bar-value">R1,560</span>
+                        </div>
+                        <span class="chart-bar-label">Wed</span>
+                    </div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar" style="height: 85%; background: linear-gradient(to top, rgba(231,76,60,0.3), rgba(231,76,60,0.7));">
+                            <span class="chart-bar-value">R2,720</span>
+                        </div>
+                        <span class="chart-bar-label">Thu</span>
+                    </div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar" style="height: 95%; background: linear-gradient(to top, rgba(16,185,129,0.3), rgba(16,185,129,0.7));">
+                            <span class="chart-bar-value">R3,180</span>
+                        </div>
+                        <span class="chart-bar-label">Fri</span>
+                    </div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar" style="height: 100%; background: linear-gradient(to top, rgba(16,185,129,0.4), rgba(16,185,129,0.8));">
+                            <span class="chart-bar-value">R3,450</span>
+                        </div>
+                        <span class="chart-bar-label">Sat</span>
+                    </div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar" style="height: 10%; background: linear-gradient(to top, rgba(100,116,139,0.2), rgba(100,116,139,0.4));">
+                            <span class="chart-bar-value">Closed</span>
+                        </div>
+                        <span class="chart-bar-label">Sun</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Activity Feed -->
+            <section class="panel-box">
+                <div class="panel-header">
+                    <h4>🔔 Live Activity Feed</h4>
+                </div>
+                <ul class="activity-list" id="activityFeed">
+                    <li class="activity-item">
+                        <span class="activity-dot dot-green"></span>
+                        <div>
+                            <div class="activity-text"><strong>Thabo</strong> completed haircut for client #QC-4011</div>
+                            <div class="activity-time">2 minutes ago</div>
+                        </div>
+                    </li>
+                    <li class="activity-item">
+                        <span class="activity-dot dot-amber"></span>
+                        <div>
+                            <div class="activity-text">New online booking received — <strong>Royal Combo</strong></div>
+                            <div class="activity-time">8 minutes ago</div>
+                        </div>
+                    </li>
+                    <li class="activity-item">
+                        <span class="activity-dot dot-blue"></span>
+                        <div>
+                            <div class="activity-text"><strong>Sipho</strong> started beard sculpt session</div>
+                            <div class="activity-time">15 minutes ago</div>
+                        </div>
+                    </li>
+                    <li class="activity-item">
+                        <span class="activity-dot dot-red"></span>
+                        <div>
+                            <div class="activity-text">Client <strong>#QC-4008</strong> cancelled 14:00 slot</div>
+                            <div class="activity-time">32 minutes ago</div>
+                        </div>
+                    </li>
+                    <li class="activity-item">
+                        <span class="activity-dot dot-green"></span>
+                        <div>
+                            <div class="activity-text">Payment of <strong>R270.00</strong> received via card</div>
+                            <div class="activity-time">45 minutes ago</div>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Admin Notification Toast -->
+    <div id="adminToast" style="
+        position: fixed; bottom: 30px; right: 30px;
+        background: rgba(26,26,46,0.95); backdrop-filter: blur(20px);
+        border: 1px solid rgba(231,76,60,0.3); border-radius: 14px;
+        padding: 1.2rem 1.5rem; color: #f8fafc; font-size: 0.9rem;
+        z-index: 999; transform: translateX(400px);
+        transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 10px 40px rgba(0,0,0,0.5); max-width: 340px;
+    ">
+        <div id="toastTitle" style="font-weight:700; margin-bottom:0.3rem; color:#e74c3c;"></div>
+        <div id="toastMsg" style="color:#94a3b8; font-size:0.85rem;"></div>
+    </div>
+
+    <!-- ===== ALL JAVASCRIPT ===== -->
+    <script>
+        // ===== LIVE CLOCK =====
+        function updateClock() {
+            const now = new Date();
+            const time = now.toLocaleTimeString('en-ZA', { hour12: false });
+            document.getElementById('liveClock').textContent = time;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // ===== SIDEBAR MOBILE TOGGLE =====
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // ===== LOCK CONSOLE (LOGOUT) =====
+        function lockConsole() {
+            window.location.href = "index.html";
+        }
+
+        // ===== NOTIFICATION TOAST =====
+        function showNotification(title, message) {
+            const toast = document.getElementById('adminToast');
+            document.getElementById('toastTitle').textContent = '🔔 ' + title;
+            document.getElementById('toastMsg').textContent = message;
+            toast.style.transform = 'translateX(0)';
+            setTimeout(() => {
+                toast.style.transform = 'translateX(400px)';
+            }, 4000);
+        }
+
+        // ===== UPDATE BARBER COUNT =====
+        function updateBarberCount() {
+            const switches = document.querySelectorAll('.barber-list .switch input');
+            let active = 0;
+            switches.forEach(s => { if (s.checked) active++; });
+            document.getElementById('activeBarbers').textContent = active + ' / ' + switches.length;
+        }
+
+        // ===== SERVICE PRICE MAP =====
+        const servicePrices = {
+            'haircut': 180,
+            'beard': 120,
+            'combo': 270,
+            'Executive Haircut': 180,
+            'Beard Trim & Sculpt': 120,
+            'Full Royal Combo': 270
+        };
+
+        const serviceNames = {
+            'haircut': 'Executive Haircut',
+            'beard': 'Beard Trim & Sculpt',
+            'combo': 'Full Royal Combo'
+        };
+
+        const barberNames = {
+            'barber-thabo': 'Thabo (Fade)',
+            'barber-sipho': 'Sipho (Beard)',
+            'barber-dumisani': 'Dumisani (Creative)',
+            'barber-lerato': 'Lerato (All-Round)',
+            '': 'Unassigned'
+        };
+
+        const avatarColors = [
+            'linear-gradient(135deg, #e74c3c, #c0392b)',
+            'linear-gradient(135deg, #3b82f6, #2563eb)',
+            'linear-gradient(135deg, #8b5cf6, #7c3aed)',
+            'linear-gradient(135deg, #f59e0b, #d97706)',
+            'linear-gradient(135deg, #10b981, #059669)'
+        ];
+
+        // ===== LOAD BOOKINGS FROM LOCALSTORAGE =====
+        function loadBookings() {
+            const bookings = JSON.parse(localStorage.getItem('quickcuts_bookings') || '[]');
+            const tbody = document.getElementById('bookingsTableBody');
+            const noMsg = document.getElementById('noBookingsMsg');
+
+            // Combine sample data with real bookings
+            const sampleBookings = [
+                { id: 'QC-4011', name: 'Mpho Ndlovu', barber: 'barber-thabo', time: '09:00', service: 'haircut', status: 'Confirmed' },
+                { id: 'QC-4012', name: 'James Botha', barber: 'barber-sipho', time: '10:30', service: 'beard', status: 'Confirmed' },
+                { id: 'QC-4013', name: 'Kagiso Molefe', barber: '', time: '12:00', service: 'combo', status: 'Pending' },
+                { id: 'QC-4014', name: 'Lerato Dube', barber: 'barber-thabo', time: '14:00', service: 'haircut', status: 'Confirmed' }
+            ];
+
+            const allBookings = [...sampleBookings, ...bookings];
+
+            if (allBookings.length === 0) {
+                noMsg.style.display = 'block';
+                tbody.innerHTML = '';
+                return;
+            }
+
+            noMsg.style.display = 'none';
+
+            let totalRevenue = 0;
+            let confirmedCount = 0;
+            let pendingCount = 0;
+
+            tbody.innerHTML = allBookings.map((b, i) => {
+                const svcKey = b.service || 'haircut';
+                const svcName = serviceNames[svcKey] || svcKey;
+                const price = servicePrices[svcKey] || 0;
+                const barber = barberNames[b.barber] || b.barber || 'Unassigned';
+                const status = b.status || 'Pending';
+                const clientName = b.name || 'Online Client';
+                const bookingId = b.id || 'QC-' + (4015 + i);
+                const time = b.time || '--:--';
+                const initials = clientName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+                const color = avatarColors[i % avatarColors.length];
+
+                if (status === 'Confirmed') {
+                    totalRevenue += price;
+                    confirmedCount++;
+                } else {
+                    pendingCount++;
+                }
+
+                const badgeClass = status === 'Confirmed' ? 'badge-confirmed' : 'badge-pending';
+                const badgeText = status === 'Confirmed' ? 'Confirmed' : 'Awaiting Review';
+
+                return `
+                    <tr>
+                        <td>
+                            <div class="client-cell">
+                                <div class="client-mini-avatar" style="background: ${color};">${initials}</div>
+                                <div>
+                                    <div style="font-weight:600;">${clientName}</div>
+                                    <div style="font-size:0.7rem; color:var(--text-muted);">#${bookingId}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>${barber}</td>
+                        <td style="font-family: 'Orbitron', sans-serif; font-size: 0.8rem;">${time}</td>
+                        <td>${svcName}</td>
+                        <td style="font-weight:700;">R${price.toFixed(2)}</td>
+                        <td><span class="status-badge ${badgeClass}">${badgeText}</span></td>
+                        <td>
+                            <div class="action-btn-group">
+                                ${status !== 'Confirmed' ? `<button class="action-btn btn-approve" onclick="approveBooking(this, ${i})">✓ Approve</button>` : ''}
+                                <button class="action-btn btn-cancel" onclick="cancelBooking(this, ${i})">✕</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Update metric cards
+            document.getElementById('todayRevenue').textContent = 'R' + totalRevenue.toFixed(2);
+            document.getElementById('completedCuts').textContent = confirmedCount;
+            document.getElementById('pendingCount').textContent = pendingCount;
+            document.getElementById('pendingBadge').textContent = pendingCount;
+        }
+
+        // ===== APPROVE BOOKING =====
+        function approveBooking(btn, index) {
+            const row = btn.closest('tr');
+            const badge = row.querySelector('.status-badge');
+            badge.className = 'status-badge badge-confirmed';
+            badge.textContent = 'Confirmed';
+            btn.remove();
+
+            showNotification('Booking Approved', 'Client has been notified of confirmation');
+            addActivityItem('green', 'Booking <strong>approved</strong> by admin', 'Just now');
+
+            // Refresh counts
+            setTimeout(loadBookings, 500);
+        }
+
+        // ===== CANCEL BOOKING =====
+        function cancelBooking(btn, index) {
+            if (confirm('Are you sure you want to cancel this booking?')) {
+                const row = btn.closest('tr');
+                const badge = row.querySelector('.status-badge');
+                badge.className = 'status-badge badge-cancelled';
+                badge.textContent = 'Cancelled';
+                row.style.opacity = '0.4';
+
+                const approveBtn = row.querySelector('.btn-approve');
+                if (approveBtn) approveBtn.remove();
+                btn.remove();
+
+                showNotification('Booking Cancelled', 'The booking has been removed from the schedule');
+                addActivityItem('red', 'Booking <strong>cancelled</strong> by admin', 'Just now');
+            }
+        }
+
+        // ===== ADD ACTIVITY ITEM =====
+        function addActivityItem(color, text, time) {
+            const feed = document.getElementById('activityFeed');
+            const li = document.createElement('li');
+            li.className = 'activity-item';
+            li.innerHTML = `
+                <span class="activity-dot dot-${color}"></span>
+                <div>
+                    <div class="activity-text">${text}</div>
+                    <div class="activity-time">${time}</div>
+                </div>
+            `;
+            feed.insertBefore(li, feed.firstChild);
+        }
+
+        // ===== EXPORT DATA =====
+        function exportData() {
+            const bookings = JSON.parse(localStorage.getItem('quickcuts_bookings') || '[]');
+            if (bookings.length === 0) {
+                showNotification('No Data', 'There are no online bookings to export yet');
+                return;
+            }
+
+            let csv = 'Booking ID,Client Name,Phone,Service,Barber,Date,Time,Status,Notes\n';
+            bookings.forEach(b => {
+                csv += `${b.id || ''},${b.name || ''},${b.phone || ''},${b.service || ''},${b.barber || ''},${b.date || ''},${b.time || ''},${b.status || ''},${b.notes || ''}\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'quickcuts_bookings_export.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+
+            showNotification('Export Complete', `${bookings.length} booking(s) exported to CSV`);
+            addActivityItem('blue', '<strong>Data export</strong> generated by admin', 'Just now');
+        }
+
+        // ===== INITIALIZE =====
+        loadBookings();
+        updateBarberCount();
+    </script>
+</body>
+</html>

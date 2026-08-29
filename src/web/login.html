@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Login (SSO) | QuickCuts</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo-container">
+            <h1>QuickCuts</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="booking.html">Book Online</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="login.html" class="btn-sso active">Client Login (SSO)</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section class="booking-section" style="margin-top: 3rem;">
+        <h3>Client Login</h3>
+        <p style="text-align:center; margin-bottom: 1.5rem;">
+            Sign in to manage your appointments at QuickCuts Barbershop.
+        </p>
+
+        <form action="booking.html" method="get" class="booking-form">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter password" required>
+            </div>
+
+            <button type="submit" class="btn-submit">Login to Account</button>
+        </form>
+
+        <div style="text-align:center; margin-top: 1.5rem;">
+            <p style="margin-bottom: 1rem;">——— OR ———</p>
+            <a href="booking.html" class="btn-primary">G  Sign in with Google (SSO)</a>
+        </div>
+
+        <p style="text-align:center; margin-top: 2rem;">
+            Don't have an account? <a href="booking.html">Continue as guest to book</a>
+        </p>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <p>&copy; 2026 QuickCuts Appointment System. Developed by Team CODECRAFTERS.</p>
+        <p>XISD6329 Work-Integrated Learning | The Independent Institute of Education</p>
+    </div>
+</footer>
+
+</body>
+</html>

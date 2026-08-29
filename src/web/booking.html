@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | QuickCuts</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo-container">
+            <h1>QuickCuts</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="booking.html" class="active">Book Online</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="login.html" class="btn-sso">Client Login (SSO)</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section class="booking-section" style="margin-top: 3rem;">
+        <h3>Online Reservation Portal</h3>
+        <p style="text-align:center; margin-bottom: 2rem;">
+            Select your service, barber, date and time to confirm your cut.
+        </p>
+
+        <form onsubmit="event.preventDefault(); alert('Appointment request received! (SSO confirmation will appear in the full system).'); window.location.href='index.html';" class="booking-form">
+            
+            <div class="form-group">
+                <label for="service-select">1. Select Grooming Service</label>
+                <select id="service-select" name="service" required>
+                    <option value="">-- Choose a Service --</option>
+                    <option value="haircut">Executive Haircut (R180.00)</option>
+                    <option value="beard">Beard Trim &amp; Sculpt (R120.00)</option>
+                    <option value="combo">Full Royal Combo (R270.00)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="barber-select">2. Select Preferred Barber</label>
+                <select id="barber-select" name="barber" required>
+                    <option value="">-- Any Available Barber --</option>
+                    <option value="barber-thabo">Thabo (Fade Specialist)</option>
+                    <option value="barber-sipho">Sipho (Beard Master)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="appointment-date">3. Select Date</label>
+                <input type="date" id="appointment-date" name="date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="appointment-time">4. Select Time Slot</label>
+                <select id="appointment-time" name="time" required>
+                    <option value="">-- Available Time Slots --</option>
+                    <option value="09:00">09:00 AM</option>
+                    <option value="10:30">10:30 AM</option>
+                    <option value="12:00">12:00 PM</option>
+                    <option value="14:00">14:00 PM</option>
+                    <option value="15:30">15:30 PM</option>
+                    <option value="17:00">17:00 PM</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-submit">Confirm Reservation via SSO</button>
+        </form>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <p>&copy; 2026 QuickCuts Appointment System. Developed by Team CODECRAFTERS.</p>
+        <p>XISD6329 Work-Integrated Learning | The Independent Institute of Education</p>
+    </div>
+</footer>
+
+</body>
+</html>
