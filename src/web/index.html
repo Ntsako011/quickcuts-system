@@ -6,260 +6,120 @@
     <meta name="description" content="QuickCuts Barbershop Online Appointment and Customer Management System">
     <meta name="author" content="Ntsako Nkosi - CODECRAFTERS">
     <title>QuickCuts Barbershop | Premium Grooming Pretoria</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
-        :root {
-            --secondary-color: #e74c3c;
-            --background-light: #0a0a14;
-            --text-dark: #e8e8e8;
-            --text-light: #ffffff;
-            --text-muted: #8892a4;
-            --glass-bg: rgba(26, 26, 46, 0.7);
-            --border-subtle: rgba(255, 255, 255, 0.06);
-            --font-main: 'Poppins', sans-serif;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: var(--font-main); background-color: var(--background-light); color: var(--text-dark); line-height: 1.7; overflow-x: hidden; }
-
-        /* Navigation */
-        .navbar { display: flex; justify-content: space-between; align-items: center; background: rgba(10, 10, 20, 0.85); padding: 1rem 5%; position: fixed; top: 0; left: 0; right: 0; z-index: 100; border-bottom: 1px solid var(--border-subtle); }
-        .logo-container { display: flex; align-items: center; color: var(--text-light); gap: 12px; cursor: pointer; }
-        .logo-icon { font-size: 1.8rem; }
-        .logo-container h1 { font-size: 1.5rem; letter-spacing: 3px; font-weight: 700; }
-        .nav-links { list-style: none; display: flex; gap: 2rem; align-items: center; }
-        .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 500; font-size: 0.9rem; transition: all 0.3s; }
-        .nav-links a:hover { color: var(--text-light); }
-        .btn-sso { background: var(--secondary-color); padding: 0.6rem 1.2rem; border-radius: 6px; font-weight: 600; font-size: 0.85rem; color: white; }
-        .mobile-menu-btn { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
-        .mobile-menu-btn span { width: 25px; height: 2px; background: var(--text-light); }
-
-        /* Sections */
-        .hero-section { background: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover; min-height: 90vh; display: flex; justify-content: center; align-items: center; text-align: center; color: var(--text-light); padding: 120px 20px 80px; background-color: rgba(10, 10, 20, 0.7); background-blend-mode: overlay; }
-        .hero-content { max-width: 800px; }
-        .hero-badge { display: inline-block; background: rgba(231, 76, 60, 0.15); border: 1px solid rgba(231, 76, 60, 0.3); color: var(--secondary-color); padding: 0.4rem 1.2rem; border-radius: 50px; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 2rem; }
-        .hero-content h2 { font-size: 3.5rem; margin-bottom: 1.5rem; font-weight: 800; line-height: 1.2; }
-        .btn-primary { background: var(--secondary-color); color: var(--text-light); padding: 1rem 2.5rem; text-decoration: none; border-radius: 8px; font-weight: 600; }
-        .btn-outline { background: transparent; color: var(--text-light); padding: 1rem 2.5rem; text-decoration: none; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.2); }
-
-        .section-header { text-align: center; margin-bottom: 3.5rem; margin-top: 5rem; }
-        .section-tag { display: inline-block; color: var(--secondary-color); font-size: 0.8rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1rem; }
-        .section-header h3 { font-size: 2.5rem; color: var(--text-light); }
-        
-        /* Services */
-        .services-section { padding: 0 5% 5rem; }
-        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
-        .service-card { background: var(--glass-bg); padding: 2.5rem; border-radius: 16px; border: 1px solid var(--border-subtle); }
-        .service-card h4 { font-size: 1.3rem; margin-bottom: 1rem; color: var(--text-light); }
-        .service-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
-        .service-card .price { font-size: 1.8rem; font-weight: 700; color: var(--secondary-color); }
-
-        /* Booking */
-        .booking-section { padding: 0 5% 5rem; }
-        .booking-container { background: var(--glass-bg); padding: 3.5rem; max-width: 750px; margin: 0 auto; border-radius: 20px; border: 1px solid var(--border-subtle); }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-        .form-group { margin-bottom: 1.5rem; }
-        .form-group label { display: block; margin-bottom: 0.6rem; font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
-        .form-group select, .form-group input { width: 100%; padding: 0.9rem 1rem; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; background: rgba(10, 10, 20, 0.6); color: var(--text-light); }
-        .btn-submit { width: 100%; background: var(--secondary-color); color: white; border: none; padding: 1.1rem; font-size: 1.05rem; font-weight: 600; border-radius: 10px; cursor: pointer; }
-
-        /* Admin Modal */
-        .secret-modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(5, 5, 15, 0.97); align-items: center; justify-content: center; }
-        .secret-modal-content { background: linear-gradient(135deg, #1e293b, #0f172a); padding: 3.5rem; border-radius: 20px; max-width: 480px; width: 90%; color: #fff; text-align: center; position: relative; }
-        .secret-close-btn { position: absolute; right: 20px; top: 15px; color: #475569; font-size: 28px; cursor: pointer; background: none; border: none; }
-        .secret-modal-content h2 { font-size: 1.6rem; letter-spacing: 2px; margin-bottom: 0.5rem; color: #f8fafc; }
-        .secret-modal-content p { color: #64748b; font-size: 0.85rem; margin-bottom: 2rem; }
-        .secret-input-wrapper { display: flex; gap: 10px; padding: 10px; background: rgba(15, 23, 42, 0.8); border: 1px solid #334155; border-radius: 10px; }
-        #admin-passcode { flex: 1; padding: 12px; background: transparent; border: none; color: #fff; font-family: 'Courier New', monospace; font-size: 1.1rem; text-align: center; letter-spacing: 4px; outline: none; }
-        .btn-verify { background: var(--secondary-color); color: white; border: none; padding: 0 24px; font-weight: 700; border-radius: 10px; cursor: pointer; }
-        .error-msg { color: #f87171; font-weight: 600; display: none; margin-top: 1.5rem !important; font-size: 0.85rem; }
-        .secret-hint { color: #334155; font-size: 0.7rem; margin-top: 2rem; letter-spacing: 1px; }
-
-        /* Toast */
-        .toast-notification { position: fixed; bottom: 30px; right: 30px; background: var(--glass-bg); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1.2rem 1.5rem; color: var(--text-light); font-size: 0.9rem; z-index: 500; transform: translateX(400px); transition: transform 0.5s; }
-        .toast-notification.show { transform: translateX(0); }
-        .toast-title { font-weight: 700; margin-bottom: 0.3rem; color: var(--secondary-color); }
-
-        /* Footer */
-        footer { padding: 2.5rem 5%; background: rgba(10, 10, 20, 0.95); border-top: 1px solid var(--border-subtle); text-align: center; }
-        footer p { color: var(--text-muted); font-size: 0.85rem; }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Navigation -->
+
+    <!-- Navigation Bar -->
     <header>
-        <nav class="navbar" id="navbar">
-            <div class="logo-container" id="main-logo">
-                <span class="logo-icon">✂️</span>
-                <h1>QUICKCUTS</h1>
+        <nav class="navbar">
+            <div class="logo-container">
+                <h1>QuickCuts</h1>
             </div>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#booking">Book Online</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="login.html" class="btn-sso">Client Login</a></li>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#booking">Book Online</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="login.html" class="btn-sso">Client Login (SSO)</a></li>
             </ul>
-            <button class="mobile-menu-btn" id="mobileMenuBtn"><span></span><span></span><span></span></button>
         </nav>
     </header>
 
     <main>
-        <!-- Hero -->
+        <!-- Hero Section -->
         <section id="home" class="hero-section">
             <div class="hero-content">
-                <span class="hero-badge">Pretoria's Premier Barbershop</span>
-                <h2>Precision Grooming<br>& <span style="color: var(--secondary-color);">Quality Barbering</span></h2>
+                <h2>Precision Grooming & Quality Barbering</h2>
                 <p>Schedule your next haircut, fade, or beard trim quickly and conveniently online.</p>
                 <a href="#booking" class="btn-primary">Book Appointment Now</a>
             </div>
         </section>
 
-        <!-- Services -->
+        <!-- Services Section -->
         <section id="services" class="services-section">
-            <div class="section-header">
-                <span class="section-tag">What We Offer</span>
-                <h3>Our Premium Grooming Services</h3>
-            </div>
+            <h3>Our Premium Grooming Services</h3>
             <div class="services-grid">
-                <article class="service-card">
+                <div class="service-card">
                     <h4>Executive Haircut</h4>
                     <p>Precision haircut, skin fade, and styling tailored to your personal preference.</p>
                     <span class="price">R180.00</span>
-                </article>
-                <article class="service-card">
+                </div>
+                <div class="service-card">
                     <h4>Beard Trim & Sculpt</h4>
                     <p>Detailed razor line-up, hot oil treatment, and professional beard shaping.</p>
                     <span class="price">R120.00</span>
-                </article>
-                <article class="service-card">
+                </div>
+                <div class="service-card">
                     <h4>Full Royal Combo</h4>
                     <p>Complete executive haircut, beard sculpt, facial scrub, and hot towel treatment.</p>
                     <span class="price">R270.00</span>
-                </article>
+                </div>
             </div>
         </section>
 
-        <!-- Booking -->
+        <!-- Booking Section -->
         <section id="booking" class="booking-section">
-            <div class="section-header">
-                <span class="section-tag">Schedule Your Visit</span>
-                <h3>Online Reservation Portal</h3>
-            </div>
-            <div class="booking-container">
-                <form class="booking-form" id="bookingForm">
-                    <div class="form-row">
-                        <div class="form-group"><label>Your Full Name</label><input type="text" id="client-name" placeholder="Enter your name..." required></div>
-                        <div class="form-group"><label>Phone Number</label><input type="tel" id="client-phone" placeholder="e.g. 072 123 4567" required></div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group"><label>Select Grooming Service</label><select id="service-select" required><option value="">-- Choose a Service --</option><option value="haircut">Executive Haircut (R180.00)</option><option value="beard">Beard Trim (R120.00)</option><option value="combo">Full Royal Combo (R270.00)</option></select></div>
-                        <div class="form-group"><label>Preferred Barber</label><select id="barber-select" required><option value="">-- Any Available --</option><option value="thabo">Thabo (Fade Specialist)</option><option value="sipho">Sipho (Beard Master)</option></select></div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group"><label>Select Date</label><input type="date" id="appointment-date" required></div>
-                        <div class="form-group"><label>Preferred Time Slot</label><select id="appointment-time" required><option value="">-- Available Slots --</option><option value="08:00">08:00 AM</option><option value="10:00">10:00 AM</option><option value="12:00">12:00 PM</option><option value="14:00">02:00 PM</option></select></div>
-                    </div>
-                    <button type="submit" class="btn-submit">Confirm Reservation</button>
-                </form>
+            <h3>Online Reservation Portal</h3>
+            <form class="booking-form" id="bookingForm">
+                <div class="form-group">
+                    <label for="client-name">Your Full Name</label>
+                    <input type="text" id="client-name" name="name" placeholder="Enter your name..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="client-phone">Phone Number</label>
+                    <input type="tel" id="client-phone" name="phone" placeholder="e.g. 072 123 4567" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="service-select">Select Grooming Service</label>
+                    <select id="service-select" name="service" required>
+                        <option value="">-- Choose a Service --</option>
+                        <option value="haircut">Executive Haircut (R180.00)</option>
+                        <option value="beard">Beard Trim & Sculpt (R120.00)</option>
+                        <option value="combo">Full Royal Combo (R270.00)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointment-date">Select Date</label>
+                    <input type="date" id="appointment-date" name="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointment-time">Preferred Time Slot</label>
+                    <select id="appointment-time" name="time" required>
+                        <option value="">-- Available Slots --</option>
+                        <option value="08:00">08:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="14:00">02:00 PM</option>
+                        <option value="16:00">04:00 PM</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">Confirm Reservation</button>
+            </form>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="contact-details">
+                <h3>Visit Our Barbershop</h3>
+                <p>📍 123 Church Street, Pretoria Central, South Africa</p>
+                <p>🕒 Mon - Fri: 08:00 - 18:00 | Saturday: 08:00 - 16:00</p>
+                <p>📞 info@quickcuts.co.za | +27 12 345 6789</p>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>© 2026 QuickCuts Appointment System. Developed by Team CODECRAFTERS.</p>
+        <p>&copy; 2026 QuickCuts Appointment System. Developed by Team CODECRAFTERS.</p>
+        <p>XISD6329 Work-Integrated Learning | The Independent Institute of Education</p>
     </footer>
 
-    <!-- Toast -->
-    <div class="toast-notification" id="toast">
-        <div class="toast-title">Booking Confirmed!</div>
-        <div class="toast-message">Your reservation has been successfully submitted.</div>
-    </div>
-
-    <!-- Admin Modal -->
-    <div id="secret-admin-modal" class="secret-modal">
-        <div class="secret-modal-content">
-            <button class="secret-close-btn" onclick="toggleSecretModal(false)">&times;</button>
-            <div class="secret-lock-icon">🔒</div>
-            <h2>SECURE TERMINAL</h2>
-            <p>Authorized Personnel Only. Enterprise Decryption Required.</p>
-            <div class="secret-input-wrapper">
-                <input type="password" id="admin-passcode" placeholder="Enter Access Code..." autocomplete="off" onkeydown="checkAdminKey(event)">
-                <button onclick="verifyAdminPasscode()" class="btn-verify">DECRYPT</button>
-            </div>
-            <p class="error-msg" id="secret-error">Access Denied. Signature mismatch.</p>
-            <p class="secret-hint">Protocol: QUICKCUTS-OPS-v2.1</p>
-        </div>
-    </div>
-
-    <script>
-        // Mobile Menu
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const navLinks = document.getElementById('navLinks');
-        if (mobileMenuBtn) {
-            mobileMenuBtn.addEventListener('click', () => { navLinks.classList.toggle('active'); });
-        }
-
-        // Date Min
-        const dateInput = document.getElementById('appointment-date');
-        if (dateInput) {
-            dateInput.setAttribute('min', new Date().toISOString().split('T')[0]);
-        }
-
-        // Booking
-        const bookingForm = document.getElementById('bookingForm');
-        const toast = document.getElementById('toast');
-        if (bookingForm) {
-            bookingForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                const formData = new FormData(this);
-                const booking = {};
-                formData.forEach((value, key) => { booking[key] = value; });
-                booking.id = 'QC-' + (Math.floor(Math.random() * 9000) + 1000);
-                
-                const bookings = JSON.parse(localStorage.getItem('quickcuts_bookings') || '[]');
-                bookings.push(booking);
-                localStorage.setItem('quickcuts_bookings', JSON.stringify(bookings));
-
-                if (toast) {
-                    toast.classList.add('show');
-                    setTimeout(() => toast.classList.remove('show'), 5000);
-                }
-                this.reset();
-            });
-        }
-
-        // Admin Modal
-        const secretModal = document.getElementById('secret-admin-modal');
-        const passcodeField = document.getElementById('admin-passcode');
-        const errorMsg = document.getElementById('secret-error');
-        const SECRET_KEY = "cuts2026";
-
-        document.addEventListener('keydown', function(e) {
-            if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') { e.preventDefault(); toggleSecretModal(true); }
-            if (e.key === 'Escape') { toggleSecretModal(false); }
-        });
-
-        const logo = document.getElementById('main-logo');
-        if (logo) {
-            let logoClickCount = 0; let logoClickTimer = null;
-            logo.addEventListener('click', () => {
-                logoClickCount++;
-                clearTimeout(logoClickTimer);
-                logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 800);
-                if (logoClickCount >= 3) { toggleSecretModal(true); logoClickCount = 0; }
-            });
-        }
-
-        function toggleSecretModal(show) {
-            if (!secretModal) return;
-            secretModal.style.display = show ? 'flex' : 'none';
-            if (show) { passcodeField.value = ''; errorMsg.style.display = 'none'; setTimeout(() => passcodeField.focus(), 150); }
-        }
-        function checkAdminKey(event) { if (event.key === 'Enter') verifyAdminPasscode(); }
-        function verifyAdminPasscode() {
-            if (passcodeField.value === SECRET_KEY) { window.location.href = "admin.html"; }
-            else { errorMsg.style.display = 'block'; passcodeField.value = ''; passcodeField.focus(); }
-        }
-    </script>
+    <!-- JavaScript to handle the Booking Data -->
+    <script src="js/main.js"></script>
 </body>
 </html>
