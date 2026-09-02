@@ -5,6 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Client Login (SSO) | QuickCuts</title>
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Specific Google Button Style */
+        .btn-google {
+            display: inline-block;
+            background: #ffffff;
+            color: #333;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+            width: 100%;
+            text-align: center;
+            margin-top: 1rem;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-main);
+        }
+        .btn-google:hover {
+            background: #f0f0f0;
+        }
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 1.5rem 0;
+            color: var(--text-muted);
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .divider span {
+            padding: 0 10px;
+            font-size: 0.9rem;
+        }
+    </style>
 </head>
 <body>
 
@@ -44,10 +81,15 @@
             <button type="submit" class="btn-submit">Login to Account</button>
         </form>
 
-        <div style="text-align:center; margin-top: 1.5rem;">
-            <p style="margin-bottom: 1rem;">——— OR ———</p>
-            <a href="booking.html" class="btn-primary">G  Sign in with Google (SSO)</a>
+        <div class="divider">
+            <span>OR</span>
         </div>
+
+        <!-- Using a button styled to look like a Google Button -->
+        <a href="booking.html" class="btn-google">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google Logo" width="20" height="20" style="vertical-align: middle; margin-right: 8px;">
+            Sign in with Google (SSO)
+        </a>
 
         <p style="text-align:center; margin-top: 2rem;">
             Don't have an account? <a href="booking.html">Continue as guest to book</a>
