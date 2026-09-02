@@ -7,1479 +7,258 @@
     <meta name="author" content="Ntsako Nkosi - CODECRAFTERS">
     <title>QuickCuts Barbershop | Premium Grooming Pretoria</title>
     <style>
-        /* ==========================================================================
-           QuickCuts Barbershop - Main Stylesheet
-           ========================================================================== */
-
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
-
         :root {
-            --primary-color: #1a1a2e;
             --secondary-color: #e74c3c;
-            --accent-gold: #d4a853;
             --background-light: #0a0a14;
-            --background-section: #12121f;
             --text-dark: #e8e8e8;
             --text-light: #ffffff;
             --text-muted: #8892a4;
             --glass-bg: rgba(26, 26, 46, 0.7);
             --border-subtle: rgba(255, 255, 255, 0.06);
-            --font-main: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-main: 'Poppins', sans-serif;
         }
-
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-main); background-color: var(--background-light); color: var(--text-dark); line-height: 1.7; overflow-x: hidden; }
 
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: var(--font-main);
-            background-color: var(--background-light);
-            color: var(--text-dark);
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
-
-        /* --- Animated Background Particles --- */
-        .bg-particles {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-
-        .bg-particles span {
-            position: absolute;
-            width: 2px; height: 2px;
-            background: rgba(231, 76, 60, 0.3);
-            border-radius: 50%;
-            animation: floatParticle linear infinite;
-        }
-
-        @keyframes floatParticle {
-            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
-        }
-
-        /* --- Navigation Bar --- */
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(10, 10, 20, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            padding: 1rem 5%;
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 100;
-            border-bottom: 1px solid var(--border-subtle);
-            transition: all 0.4s ease;
-        }
-
-        .navbar.scrolled {
-            background: rgba(10, 10, 20, 0.98);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
-        }
-
-        .logo-container {
-            display: flex;
-            align-items: center;
-            color: var(--text-light);
-            gap: 12px;
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .logo-icon {
-            font-size: 1.8rem;
-            filter: drop-shadow(0 0 10px rgba(231, 76, 60, 0.5));
-        }
-
-        .logo-container h1 {
-            font-size: 1.5rem;
-            letter-spacing: 3px;
-            font-weight: 700;
-            background: linear-gradient(135deg, #ffffff 0%, #e74c3c 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .nav-links {
-            list-style: none;
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.9rem;
-            letter-spacing: 0.5px;
-            transition: all 0.3s;
-            position: relative;
-            padding: 0.3rem 0;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: 0; left: 0;
-            width: 0; height: 2px;
-            background: var(--secondary-color);
-            transition: width 0.3s;
-        }
-
+        /* Navigation */
+        .navbar { display: flex; justify-content: space-between; align-items: center; background: rgba(10, 10, 20, 0.85); padding: 1rem 5%; position: fixed; top: 0; left: 0; right: 0; z-index: 100; border-bottom: 1px solid var(--border-subtle); }
+        .logo-container { display: flex; align-items: center; color: var(--text-light); gap: 12px; cursor: pointer; }
+        .logo-icon { font-size: 1.8rem; }
+        .logo-container h1 { font-size: 1.5rem; letter-spacing: 3px; font-weight: 700; }
+        .nav-links { list-style: none; display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 500; font-size: 0.9rem; transition: all 0.3s; }
         .nav-links a:hover { color: var(--text-light); }
-        .nav-links a:hover::after { width: 100%; }
-
-        .btn-sso {
-            background: linear-gradient(135deg, #e74c3c, #c0392b);
-            padding: 0.6rem 1.2rem;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            letter-spacing: 0.5px;
-            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
-            transition: all 0.3s;
-        }
-
-        .btn-sso:hover {
-            background: linear-gradient(135deg, #c0392b, #a93226);
-            color: white !important;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
-        }
-
-        .btn-sso::after { display: none !important; }
-
-        .mobile-menu-btn {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 5px;
-        }
-
-        .mobile-menu-btn span {
-            width: 25px; height: 2px;
-            background: var(--text-light);
-            transition: all 0.3s;
-        }
-
-        /* --- Hero Section --- */
-        .hero-section {
-            background: linear-gradient(
-                135deg,
-                rgba(10, 10, 20, 0.92) 0%,
-                rgba(26, 26, 46, 0.85) 50%,
-                rgba(10, 10, 20, 0.92) 100%
-            ),
-            url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover fixed;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: var(--text-light);
-            padding: 120px 20px 80px;
-            position: relative;
-        }
-
-        .hero-section::before {
-            content: '';
-            position: absolute;
-            bottom: 0; left: 0;
-            width: 100%; height: 200px;
-            background: linear-gradient(transparent, var(--background-light));
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 800px;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            background: rgba(231, 76, 60, 0.15);
-            border: 1px solid rgba(231, 76, 60, 0.3);
-            color: var(--secondary-color);
-            padding: 0.4rem 1.2rem;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 2rem;
-            animation: fadeInDown 0.8s ease;
-        }
-
-        .hero-content h2 {
-            font-size: 3.5rem;
-            margin-bottom: 1.5rem;
-            font-weight: 800;
-            line-height: 1.2;
-            letter-spacing: -1px;
-            animation: fadeInUp 0.8s ease 0.2s both;
-        }
-
-        .hero-content h2 span {
-            background: linear-gradient(135deg, #e74c3c, #d4a853);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero-content p {
-            font-size: 1.15rem;
-            margin-bottom: 2.5rem;
-            color: var(--text-muted);
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-            animation: fadeInUp 0.8s ease 0.4s both;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            animation: fadeInUp 0.8s ease 0.6s both;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #e74c3c, #c0392b);
-            color: var(--text-light);
-            padding: 1rem 2.5rem;
-            text-decoration: none;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            box-shadow: 0 8px 30px rgba(231, 76, 60, 0.3);
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 40px rgba(231, 76, 60, 0.4);
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: var(--text-light);
-            padding: 1rem 2.5rem;
-            text-decoration: none;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: all 0.3s;
-        }
-
-        .btn-outline:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.4);
-            transform: translateY(-3px);
-        }
-
-        /* --- Stats Bar --- */
-        .stats-bar {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1.5rem;
-            padding: 4rem 5%;
-            position: relative;
-            z-index: 2;
-        }
-
-        .stat-item {
-            text-align: center;
-            padding: 2rem;
-            background: var(--glass-bg);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            transition: all 0.3s;
-        }
-
-        .stat-item:hover {
-            transform: translateY(-5px);
-            border-color: rgba(231, 76, 60, 0.2);
-        }
-
-        .stat-item h3 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #e74c3c, #d4a853);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .stat-item p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            font-weight: 500;
-            margin-top: 0.5rem;
-        }
-
-        /* --- Section Headings --- */
-        .section-header {
-            text-align: center;
-            margin-bottom: 3.5rem;
-        }
-
-        .section-tag {
-            display: inline-block;
-            color: var(--secondary-color);
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-        }
-
-        .section-header h3 {
-            font-size: 2.5rem;
-            color: var(--text-light);
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-
-        .section-header p {
-            color: var(--text-muted);
-            max-width: 550px;
-            margin: 1rem auto 0;
-            font-size: 1rem;
-        }
-
-        /* --- Services Section --- */
-        .services-section {
-            padding: 5rem 5%;
-            position: relative;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .service-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(10px);
-            padding: 2.5rem;
-            border-radius: 16px;
-            border: 1px solid var(--border-subtle);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 3px;
-            background: linear-gradient(90deg, transparent, #e74c3c, transparent);
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .service-card:hover::before { opacity: 1; }
-
-        .service-card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(231, 76, 60, 0.15);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-        }
-
-        .service-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-            display: block;
-        }
-
-        .service-card h4 {
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
-            color: var(--text-light);
-            font-weight: 600;
-        }
-
-        .service-card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .service-card .price {
-            font-size: 1.8rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #e74c3c, #d4a853);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .service-features {
-            list-style: none;
-            margin-top: 1.5rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid var(--border-subtle);
-        }
-
-        .service-features li {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            padding: 0.3rem 0;
-        }
-
-        .service-features li::before {
-            content: '✓';
-            color: var(--secondary-color);
-            margin-right: 8px;
-            font-weight: bold;
-        }
-
-        /* --- Team Section --- */
-        .team-section {
-            padding: 5rem 5%;
-            background: var(--background-section);
-        }
-
-        .team-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .team-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--border-subtle);
-            border-radius: 16px;
-            padding: 2.5rem;
-            text-align: center;
-            transition: all 0.3s;
-        }
-
-        .team-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(231, 76, 60, 0.2);
-        }
-
-        .team-avatar {
-            width: 100px; height: 100px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #e74c3c, #d4a853);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1.5rem;
-            font-size: 2.5rem;
-            color: white;
-            font-weight: bold;
-        }
-
-        .team-card h4 {
-            color: var(--text-light);
-            font-size: 1.2rem;
-            margin-bottom: 0.3rem;
-        }
-
-        .team-card .team-role {
-            color: var(--secondary-color);
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .team-card .team-desc {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-top: 1rem;
-        }
-
-        .team-rating {
-            margin-top: 1rem;
-            color: #d4a853;
-            font-size: 1rem;
-        }
-
-        /* --- Booking Form Section --- */
-        .booking-section {
-            padding: 5rem 5%;
-        }
-
-        .booking-container {
-            background: var(--glass-bg);
-            backdrop-filter: blur(10px);
-            padding: 3.5rem;
-            max-width: 750px;
-            margin: 0 auto;
-            border-radius: 20px;
-            border: 1px solid var(--border-subtle);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-        }
-
-        .booking-container h3 {
-            text-align: center;
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-            color: var(--text-light);
-        }
-
-        .booking-subtitle {
-            text-align: center;
-            color: var(--text-muted);
-            margin-bottom: 2.5rem;
-            font-size: 0.95rem;
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group.full-width {
-            grid-column: 1 / -1;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.6rem;
-            font-weight: 600;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            letter-spacing: 0.5px;
-        }
-
-        .form-group select,
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 0.9rem 1rem;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            font-size: 0.95rem;
-            font-family: var(--font-main);
-            background: rgba(10, 10, 20, 0.6);
-            color: var(--text-light);
-            transition: all 0.3s;
-            appearance: none;
-        }
-
-        .form-group select { cursor: pointer; }
-
-        .form-group select:focus,
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--secondary-color);
-            box-shadow: 0 0 20px rgba(231, 76, 60, 0.15);
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 100px;
-        }
-
-        .btn-submit {
-            width: 100%;
-            background: linear-gradient(135deg, #e74c3c, #c0392b);
-            color: white;
-            border: none;
-            padding: 1.1rem;
-            font-size: 1.05rem;
-            font-weight: 600;
-            border-radius: 10px;
-            cursor: pointer;
-            letter-spacing: 0.5px;
-            box-shadow: 0 8px 30px rgba(231, 76, 60, 0.3);
-            transition: all 0.3s;
-        }
-
-        .btn-submit:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 40px rgba(231, 76, 60, 0.4);
-        }
-
-        /* --- Testimonials --- */
-        .testimonials-section {
-            padding: 5rem 5%;
-            background: var(--background-section);
-        }
-
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .testimonial-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--border-subtle);
-            padding: 2.5rem;
-            border-radius: 16px;
-            transition: all 0.3s;
-        }
-
-        .testimonial-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(231, 76, 60, 0.2);
-        }
-
-        .testimonial-quote {
-            color: var(--text-muted);
-            font-size: 1rem;
-            line-height: 1.8;
-            font-style: italic;
-            margin-bottom: 1.5rem;
-        }
-
-        .testimonial-quote::before {
-            content: '"';
-            font-size: 3rem;
-            color: var(--secondary-color);
-            line-height: 0;
-            vertical-align: -0.5em;
-            margin-right: 5px;
-        }
-
-        .testimonial-author {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .testimonial-avatar {
-            width: 45px; height: 45px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #e74c3c, #d4a853);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            font-size: 1rem;
-        }
-
-        .testimonial-name { color: var(--text-light); font-weight: 600; font-size: 0.95rem; }
-        .testimonial-stars { color: #d4a853; font-size: 0.8rem; }
-
-        /* --- Contact & Footer --- */
-        .contact-section {
-            padding: 5rem 5%;
-            text-align: center;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .contact-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--border-subtle);
-            padding: 2rem;
-            border-radius: 16px;
-            transition: all 0.3s;
-        }
-
-        .contact-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(231, 76, 60, 0.2);
-        }
-
-        .contact-card-icon {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        .contact-card h5 {
-            color: var(--text-light);
-            font-size: 1rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .contact-card p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        footer {
-            text-align: center;
-            padding: 2.5rem 5%;
-            background: rgba(10, 10, 20, 0.95);
-            border-top: 1px solid var(--border-subtle);
-        }
-
-        .footer-content p {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            margin: 0.3rem 0;
-        }
-
-        .footer-links {
-            list-style: none;
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .footer-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.85rem;
-            transition: color 0.3s;
-        }
-
-        .footer-links a:hover { color: var(--secondary-color); }
-
-        /* --- Animations --- */
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .animate-on-scroll {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .animate-on-scroll.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* --- Secret Modal --- */
-        .secret-modal {
-            display: none;
-            position: fixed;
-            z-index: 9999;
-            left: 0; top: 0;
-            width: 100%; height: 100%;
-            background: rgba(5, 5, 15, 0.97);
-            backdrop-filter: blur(20px);
-            align-items: center;
-            justify-content: center;
-        }
-
-        .secret-modal-content {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            padding: 3.5rem;
-            border-radius: 20px;
-            border: 1px solid rgba(231, 76, 60, 0.3);
-            box-shadow:
-                0 0 60px rgba(231, 76, 60, 0.15),
-                0 0 120px rgba(231, 76, 60, 0.05);
-            text-align: center;
-            max-width: 480px;
-            width: 90%;
-            position: relative;
-            color: #fff;
-            animation: modalSlideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        @keyframes modalSlideIn {
-            from { opacity: 0; transform: scale(0.8) translateY(30px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-
-        .secret-close-btn {
-            position: absolute; right: 20px; top: 15px;
-            color: #475569; font-size: 28px; cursor: pointer;
-            transition: all 0.3s;
-            background: none; border: none;
-        }
-
-        .secret-close-btn:hover { color: #e74c3c; transform: rotate(90deg); }
-
-        .secret-lock-icon {
-            font-size: 4rem;
-            margin-bottom: 1.5rem;
-            animation: pulseGlow 2s infinite alternate;
-        }
-
-        .secret-modal-content h2 {
-            font-size: 1.6rem;
-            letter-spacing: 2px;
-            margin-bottom: 0.5rem;
-            color: #f8fafc;
-            font-weight: 700;
-        }
-
-        .secret-modal-content > p {
-            color: #64748b;
-            font-size: 0.85rem;
-            margin-bottom: 2rem;
-        }
-
-        .secret-input-wrapper {
-            display: flex;
-            gap: 10px;
-        }
-
-        #admin-passcode {
-            flex: 1;
-            padding: 14px;
-            border-radius: 10px;
-            background: rgba(15, 23, 42, 0.8);
-            border: 1px solid #334155;
-            color: #fff;
-            font-family: 'Courier New', monospace;
-            font-size: 1.1rem;
-            text-align: center;
-            letter-spacing: 4px;
-            transition: all 0.3s;
-        }
-
-        #admin-passcode:focus {
-            border-color: #e74c3c;
-            outline: none;
-            box-shadow: 0 0 20px rgba(231, 76, 60, 0.2);
-        }
-
-        #admin-passcode::placeholder {
-            letter-spacing: 0;
-            font-family: var(--font-main);
-            font-size: 0.9rem;
-        }
-
-        .btn-verify {
-            background: linear-gradient(135deg, #e74c3c, #c0392b);
-            color: white;
-            border: none;
-            padding: 0 24px;
-            font-weight: 700;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-            transition: all 0.3s;
-        }
-
-        .btn-verify:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.3);
-        }
-
-        .error-msg {
-            color: #f87171;
-            font-weight: 600;
-            display: none;
-            margin-top: 1.5rem !important;
-            font-size: 0.85rem;
-            animation: shake 0.5s;
-        }
-
-        .secret-hint {
-            color: #334155;
-            font-size: 0.7rem;
-            margin-top: 2rem;
-            letter-spacing: 1px;
-        }
-
-        @keyframes pulseGlow {
-            from { text-shadow: 0 0 10px rgba(231, 76, 60, 0.3), 0 0 20px rgba(231, 76, 60, 0.1); }
-            to { text-shadow: 0 0 20px rgba(231, 76, 60, 0.6), 0 0 40px rgba(231, 76, 60, 0.3); }
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-10px); }
-            75% { transform: translateX(10px); }
-        }
-
-        /* --- Responsive Design --- */
-        @media (max-width: 768px) {
-            .mobile-menu-btn { display: flex; }
-
-            .nav-links {
-                position: fixed;
-                top: 0; right: -100%;
-                width: 280px; height: 100vh;
-                background: rgba(10, 10, 20, 0.98);
-                flex-direction: column;
-                justify-content: center;
-                padding: 2rem;
-                transition: right 0.4s;
-                border-left: 1px solid var(--border-subtle);
-            }
-
-            .nav-links.active { right: 0; }
-
-            .hero-content h2 { font-size: 2.2rem; }
-
-            .stats-bar { grid-template-columns: repeat(2, 1fr); }
-
-            .form-row { grid-template-columns: 1fr; }
-
-            .section-header h3 { font-size: 1.8rem; }
-
-            .booking-container { padding: 2rem; }
-        }
-
-        @media (max-width: 480px) {
-            .stats-bar { grid-template-columns: 1fr; }
-            .hero-content h2 { font-size: 1.8rem; }
-            .hero-buttons { flex-direction: column; align-items: center; }
-        }
-
-        /* --- Notification Toast --- */
-        .toast-notification {
-            position: fixed;
-            bottom: 30px; right: 30px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 1.2rem 1.5rem;
-            color: var(--text-light);
-            font-size: 0.9rem;
-            z-index: 500;
-            transform: translateX(400px);
-            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
-            max-width: 320px;
-        }
-
+        .btn-sso { background: var(--secondary-color); padding: 0.6rem 1.2rem; border-radius: 6px; font-weight: 600; font-size: 0.85rem; color: white; }
+        .mobile-menu-btn { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+        .mobile-menu-btn span { width: 25px; height: 2px; background: var(--text-light); }
+
+        /* Sections */
+        .hero-section { background: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover; min-height: 90vh; display: flex; justify-content: center; align-items: center; text-align: center; color: var(--text-light); padding: 120px 20px 80px; background-color: rgba(10, 10, 20, 0.7); background-blend-mode: overlay; }
+        .hero-content { max-width: 800px; }
+        .hero-badge { display: inline-block; background: rgba(231, 76, 60, 0.15); border: 1px solid rgba(231, 76, 60, 0.3); color: var(--secondary-color); padding: 0.4rem 1.2rem; border-radius: 50px; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 2rem; }
+        .hero-content h2 { font-size: 3.5rem; margin-bottom: 1.5rem; font-weight: 800; line-height: 1.2; }
+        .btn-primary { background: var(--secondary-color); color: var(--text-light); padding: 1rem 2.5rem; text-decoration: none; border-radius: 8px; font-weight: 600; }
+        .btn-outline { background: transparent; color: var(--text-light); padding: 1rem 2.5rem; text-decoration: none; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.2); }
+
+        .section-header { text-align: center; margin-bottom: 3.5rem; margin-top: 5rem; }
+        .section-tag { display: inline-block; color: var(--secondary-color); font-size: 0.8rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1rem; }
+        .section-header h3 { font-size: 2.5rem; color: var(--text-light); }
+        
+        /* Services */
+        .services-section { padding: 0 5% 5rem; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .service-card { background: var(--glass-bg); padding: 2.5rem; border-radius: 16px; border: 1px solid var(--border-subtle); }
+        .service-card h4 { font-size: 1.3rem; margin-bottom: 1rem; color: var(--text-light); }
+        .service-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+        .service-card .price { font-size: 1.8rem; font-weight: 700; color: var(--secondary-color); }
+
+        /* Booking */
+        .booking-section { padding: 0 5% 5rem; }
+        .booking-container { background: var(--glass-bg); padding: 3.5rem; max-width: 750px; margin: 0 auto; border-radius: 20px; border: 1px solid var(--border-subtle); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.6rem; font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+        .form-group select, .form-group input { width: 100%; padding: 0.9rem 1rem; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; background: rgba(10, 10, 20, 0.6); color: var(--text-light); }
+        .btn-submit { width: 100%; background: var(--secondary-color); color: white; border: none; padding: 1.1rem; font-size: 1.05rem; font-weight: 600; border-radius: 10px; cursor: pointer; }
+
+        /* Admin Modal */
+        .secret-modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(5, 5, 15, 0.97); align-items: center; justify-content: center; }
+        .secret-modal-content { background: linear-gradient(135deg, #1e293b, #0f172a); padding: 3.5rem; border-radius: 20px; max-width: 480px; width: 90%; color: #fff; text-align: center; position: relative; }
+        .secret-close-btn { position: absolute; right: 20px; top: 15px; color: #475569; font-size: 28px; cursor: pointer; background: none; border: none; }
+        .secret-modal-content h2 { font-size: 1.6rem; letter-spacing: 2px; margin-bottom: 0.5rem; color: #f8fafc; }
+        .secret-modal-content p { color: #64748b; font-size: 0.85rem; margin-bottom: 2rem; }
+        .secret-input-wrapper { display: flex; gap: 10px; padding: 10px; background: rgba(15, 23, 42, 0.8); border: 1px solid #334155; border-radius: 10px; }
+        #admin-passcode { flex: 1; padding: 12px; background: transparent; border: none; color: #fff; font-family: 'Courier New', monospace; font-size: 1.1rem; text-align: center; letter-spacing: 4px; outline: none; }
+        .btn-verify { background: var(--secondary-color); color: white; border: none; padding: 0 24px; font-weight: 700; border-radius: 10px; cursor: pointer; }
+        .error-msg { color: #f87171; font-weight: 600; display: none; margin-top: 1.5rem !important; font-size: 0.85rem; }
+        .secret-hint { color: #334155; font-size: 0.7rem; margin-top: 2rem; letter-spacing: 1px; }
+
+        /* Toast */
+        .toast-notification { position: fixed; bottom: 30px; right: 30px; background: var(--glass-bg); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1.2rem 1.5rem; color: var(--text-light); font-size: 0.9rem; z-index: 500; transform: translateX(400px); transition: transform 0.5s; }
         .toast-notification.show { transform: translateX(0); }
+        .toast-title { font-weight: 700; margin-bottom: 0.3rem; color: var(--secondary-color); }
 
-        .toast-notification .toast-title {
-            font-weight: 700;
-            margin-bottom: 0.3rem;
-            color: var(--secondary-color);
-        }
+        /* Footer */
+        footer { padding: 2.5rem 5%; background: rgba(10, 10, 20, 0.95); border-top: 1px solid var(--border-subtle); text-align: center; }
+        footer p { color: var(--text-muted); font-size: 0.85rem; }
     </style>
 </head>
 <body>
-
-    <!-- Animated Background Particles -->
-    <div class="bg-particles" id="particles"></div>
-
-    <!-- Main Navigation Header -->
+    <!-- Navigation -->
     <header>
         <nav class="navbar" id="navbar">
             <div class="logo-container" id="main-logo">
                 <span class="logo-icon">✂️</span>
                 <h1>QUICKCUTS</h1>
             </div>
-
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#services">Services</a></li>
-                <li><a href="#team">Our Barbers</a></li>
                 <li><a href="#booking">Book Online</a></li>
-                <li><a href="#reviews">Reviews</a></li>
                 <li><a href="#contact">Contact</a></li>
                 <li><a href="login.html" class="btn-sso">Client Login</a></li>
             </ul>
-
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation">
-                <span></span><span></span><span></span>
-            </button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><span></span><span></span><span></span></button>
         </nav>
     </header>
 
-    <!-- Main Content Area -->
     <main>
-        <!-- Hero Section -->
+        <!-- Hero -->
         <section id="home" class="hero-section">
             <div class="hero-content">
-                <span class="hero-badge">★ Pretoria's Premier Barbershop</span>
-                <h2>Precision Grooming<br>&amp; <span>Quality Barbering</span></h2>
-                <p>Schedule your next haircut, fade, or beard trim quickly and conveniently online. Walk in sharp, walk out sharper.</p>
-                <div class="hero-buttons">
-                    <a href="#booking" class="btn-primary">Book Appointment Now</a>
-                    <a href="#services" class="btn-outline">Explore Services</a>
-                </div>
+                <span class="hero-badge">Pretoria's Premier Barbershop</span>
+                <h2>Precision Grooming<br>& <span style="color: var(--secondary-color);">Quality Barbering</span></h2>
+                <p>Schedule your next haircut, fade, or beard trim quickly and conveniently online.</p>
+                <a href="#booking" class="btn-primary">Book Appointment Now</a>
             </div>
         </section>
 
-        <!-- Stats Bar -->
-        <section class="stats-bar">
-            <div class="stat-item animate-on-scroll">
-                <h3>5K+</h3>
-                <p>Happy Clients</p>
-            </div>
-            <div class="stat-item animate-on-scroll">
-                <h3>4</h3>
-                <p>Expert Barbers</p>
-            </div>
-            <div class="stat-item animate-on-scroll">
-                <h3>8+</h3>
-                <p>Years Experience</p>
-            </div>
-            <div class="stat-item animate-on-scroll">
-                <h3>4.9</h3>
-                <p>Average Rating</p>
-            </div>
-        </section>
-
-        <!-- Grooming Services Catalog -->
+        <!-- Services -->
         <section id="services" class="services-section">
-            <div class="section-header animate-on-scroll">
+            <div class="section-header">
                 <span class="section-tag">What We Offer</span>
                 <h3>Our Premium Grooming Services</h3>
-                <p>Professional barbering crafted to match your unique style and personality</p>
             </div>
-
             <div class="services-grid">
-                <article class="service-card animate-on-scroll">
-                    <span class="service-icon">💇‍♂️</span>
+                <article class="service-card">
                     <h4>Executive Haircut</h4>
                     <p>Precision haircut, skin fade, and styling tailored to your personal preference.</p>
                     <span class="price">R180.00</span>
-                    <ul class="service-features">
-                        <li>Consultation & style advice</li>
-                        <li>Precision scissor or clipper cut</li>
-                        <li>Hot towel neck clean-up</li>
-                        <li>Styling & product finish</li>
-                    </ul>
                 </article>
-
-                <article class="service-card animate-on-scroll">
-                    <span class="service-icon">🧔</span>
-                    <h4>Beard Trim &amp; Sculpt</h4>
+                <article class="service-card">
+                    <h4>Beard Trim & Sculpt</h4>
                     <p>Detailed razor line-up, hot oil treatment, and professional beard shaping.</p>
                     <span class="price">R120.00</span>
-                    <ul class="service-features">
-                        <li>Beard shape consultation</li>
-                        <li>Hot oil conditioning</li>
-                        <li>Straight razor edge-up</li>
-                        <li>Beard balm application</li>
-                    </ul>
                 </article>
-
-                <article class="service-card animate-on-scroll">
-                    <span class="service-icon">👑</span>
+                <article class="service-card">
                     <h4>Full Royal Combo</h4>
                     <p>Complete executive haircut, beard sculpt, facial scrub, and hot towel treatment.</p>
                     <span class="price">R270.00</span>
-                    <ul class="service-features">
-                        <li>Full executive haircut</li>
-                        <li>Beard trim & sculpt</li>
-                        <li>Exfoliating facial scrub</li>
-                        <li>Hot towel relaxation</li>
-                    </ul>
                 </article>
             </div>
         </section>
 
-        <!-- Team Section -->
-        <section id="team" class="team-section">
-            <div class="section-header animate-on-scroll">
-                <span class="section-tag">Meet The Crew</span>
-                <h3>Our Expert Barbers</h3>
-                <p>Skilled professionals dedicated to making you look and feel your absolute best</p>
-            </div>
-
-            <div class="team-grid">
-                <div class="team-card animate-on-scroll">
-                    <div class="team-avatar">TN</div>
-                    <h4>Thabo Nkosi</h4>
-                    <span class="team-role">Fade Specialist</span>
-                    <p class="team-desc">Master of skin fades and modern cuts with 10+ years of experience in precision barbering.</p>
-                    <div class="team-rating">★★★★★</div>
-                </div>
-
-                <div class="team-card animate-on-scroll">
-                    <div class="team-avatar">SK</div>
-                    <h4>Sipho Khumalo</h4>
-                    <span class="team-role">Beard Master</span>
-                    <p class="team-desc">Expert in beard sculpting, straight razor work, and traditional grooming techniques.</p>
-                    <div class="team-rating">★★★★★</div>
-                </div>
-
-                <div class="team-card animate-on-scroll">
-                    <div class="team-avatar">DZ</div>
-                    <h4>Dumisani Zulu</h4>
-                    <span class="team-role">Creative Stylist</span>
-                    <p class="team-desc">Known for creative designs, afro shaping, and trendsetting hairstyles for all ages.</p>
-                    <div class="team-rating">★★★★★</div>
-                </div>
-
-                <div class="team-card animate-on-scroll">
-                    <div class="team-avatar">LM</div>
-                    <h4>Lerato Mokoena</h4>
-                    <span class="team-role">All-Round Pro</span>
-                    <p class="team-desc">Versatile barber specializing in classic cuts, kids' haircuts, and modern styling.</p>
-                    <div class="team-rating">★★★★☆</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Online Reservation Form Section -->
+        <!-- Booking -->
         <section id="booking" class="booking-section">
-            <div class="section-header animate-on-scroll">
+            <div class="section-header">
                 <span class="section-tag">Schedule Your Visit</span>
                 <h3>Online Reservation Portal</h3>
-                <p>Book your slot in under 60 seconds — skip the queue, arrive on time</p>
             </div>
-
-            <div class="booking-container animate-on-scroll">
-                <form action="#" method="post" class="booking-form" id="bookingForm">
+            <div class="booking-container">
+                <form class="booking-form" id="bookingForm">
                     <div class="form-row">
-                        <div class="form-group">
-                            <label for="client-name">Your Full Name</label>
-                            <input type="text" id="client-name" name="name" placeholder="Enter your name..." required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="client-phone">Phone Number</label>
-                            <input type="tel" id="client-phone" name="phone" placeholder="e.g. 072 123 4567" required>
-                        </div>
+                        <div class="form-group"><label>Your Full Name</label><input type="text" id="client-name" placeholder="Enter your name..." required></div>
+                        <div class="form-group"><label>Phone Number</label><input type="tel" id="client-phone" placeholder="e.g. 072 123 4567" required></div>
                     </div>
-
                     <div class="form-row">
-                        <div class="form-group">
-                            <label for="service-select">Select Grooming Service</label>
-                            <select id="service-select" name="service" required>
-                                <option value="">-- Choose a Service --</option>
-                                <option value="haircut">Executive Haircut (R180.00)</option>
-                                <option value="beard">Beard Trim &amp; Sculpt (R120.00)</option>
-                                <option value="combo">Full Royal Combo (R270.00)</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="barber-select">Preferred Barber</label>
-                            <select id="barber-select" name="barber" required>
-                                <option value="">-- Any Available --</option>
-                                <option value="barber-thabo">Thabo (Fade Specialist)</option>
-                                <option value="barber-sipho">Sipho (Beard Master)</option>
-                                <option value="barber-dumisani">Dumisani (Creative Stylist)</option>
-                                <option value="barber-lerato">Lerato (All-Round Pro)</option>
-                            </select>
-                        </div>
+                        <div class="form-group"><label>Select Grooming Service</label><select id="service-select" required><option value="">-- Choose a Service --</option><option value="haircut">Executive Haircut (R180.00)</option><option value="beard">Beard Trim (R120.00)</option><option value="combo">Full Royal Combo (R270.00)</option></select></div>
+                        <div class="form-group"><label>Preferred Barber</label><select id="barber-select" required><option value="">-- Any Available --</option><option value="thabo">Thabo (Fade Specialist)</option><option value="sipho">Sipho (Beard Master)</option></select></div>
                     </div>
-
                     <div class="form-row">
-                        <div class="form-group">
-                            <label for="appointment-date">Select Date</label>
-                            <input type="date" id="appointment-date" name="date" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="appointment-time">Preferred Time Slot</label>
-                            <select id="appointment-time" name="time" required>
-                                <option value="">-- Available Slots --</option>
-                                <option value="08:00">08:00 AM</option>
-                                <option value="09:00">09:00 AM</option>
-                                <option value="10:00">10:00 AM</option>
-                                <option value="10:30">10:30 AM</option>
-                                <option value="11:30">11:30 AM</option>
-                                <option value="12:00">12:00 PM</option>
-                                <option value="13:00">01:00 PM</option>
-                                <option value="14:00">02:00 PM</option>
-                                <option value="15:00">03:00 PM</option>
-                                <option value="15:30">03:30 PM</option>
-                                <option value="16:30">04:30 PM</option>
-                                <option value="17:00">05:00 PM</option>
-                            </select>
-                        </div>
+                        <div class="form-group"><label>Select Date</label><input type="date" id="appointment-date" required></div>
+                        <div class="form-group"><label>Preferred Time Slot</label><select id="appointment-time" required><option value="">-- Available Slots --</option><option value="08:00">08:00 AM</option><option value="10:00">10:00 AM</option><option value="12:00">12:00 PM</option><option value="14:00">02:00 PM</option></select></div>
                     </div>
-
-                    <div class="form-group full-width">
-                        <label for="special-notes">Special Requests (Optional)</label>
-                        <textarea id="special-notes" name="notes" placeholder="Any specific style references, allergies, or preferences..."></textarea>
-                    </div>
-
-                    <button type="submit" class="btn-submit">✂️ Confirm Reservation</button>
+                    <button type="submit" class="btn-submit">Confirm Reservation</button>
                 </form>
-            </div>
-        </section>
-
-        <!-- Testimonials Section -->
-        <section id="reviews" class="testimonials-section">
-            <div class="section-header animate-on-scroll">
-                <span class="section-tag">Client Feedback</span>
-                <h3>What Our Clients Say</h3>
-                <p>Real reviews from real customers who trust us with their style</p>
-            </div>
-
-            <div class="testimonials-grid">
-                <div class="testimonial-card animate-on-scroll">
-                    <p class="testimonial-quote">Best barbershop in Pretoria by far. Thabo gave me the cleanest fade I've ever had. The online booking made it so easy.</p>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">MN</div>
-                        <div>
-                            <div class="testimonial-name">Mpho Ndlovu</div>
-                            <div class="testimonial-stars">★★★★★</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="testimonial-card animate-on-scroll">
-                    <p class="testimonial-quote">I've been coming to QuickCuts for 3 years now. Sipho's beard work is unmatched. Always professional and on time.</p>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">JB</div>
-                        <div>
-                            <div class="testimonial-name">James Botha</div>
-                            <div class="testimonial-stars">★★★★★</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="testimonial-card animate-on-scroll">
-                    <p class="testimonial-quote">The Royal Combo is worth every cent. From the facial scrub to the final style — you leave feeling like a king. Highly recommend!</p>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">KM</div>
-                        <div>
-                            <div class="testimonial-name">Kagiso Molefe</div>
-                            <div class="testimonial-stars">★★★★★</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact & Operating Hours Section -->
-        <section id="contact" class="contact-section">
-            <div class="section-header animate-on-scroll">
-                <span class="section-tag">Get In Touch</span>
-                <h3>Visit Our Barbershop</h3>
-                <p>We'd love to see you. Walk-ins welcome, but booking guarantees your slot</p>
-            </div>
-
-            <div class="contact-grid">
-                <div class="contact-card animate-on-scroll">
-                    <div class="contact-card-icon">📍</div>
-                    <h5>Location</h5>
-                    <p>123 Church Street, Pretoria Central, South Africa</p>
-                </div>
-
-                <div class="contact-card animate-on-scroll">
-                    <div class="contact-card-icon">🕐</div>
-                    <h5>Operating Hours</h5>
-                    <p>Mon – Fri: 08:00 – 18:00<br>Saturday: 08:00 – 16:00<br>Sunday: Closed</p>
-                </div>
-
-                <div class="contact-card animate-on-scroll">
-                    <div class="contact-card-icon">📧</div>
-                    <h5>Contact Us</h5>
-                    <p>info@quickcuts.co.za<br>+27 12 345 6789</p>
-                </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer Area -->
     <footer>
-        <div class="footer-content">
-            <ul class="footer-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#team">Barbers</a></li>
-                <li><a href="#booking">Book</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <p>&copy; 2026 QuickCuts Appointment System. Developed by Team CODECRAFTERS.</p>
-            <p>XISD6329 Work-Integrated Learning | The Independent Institute of Education</p>
-        </div>
+        <p>© 2026 QuickCuts Appointment System. Developed by Team CODECRAFTERS.</p>
     </footer>
 
-    <!-- Notification Toast -->
+    <!-- Toast -->
     <div class="toast-notification" id="toast">
-        <div class="toast-title">🔥 Booking Confirmed!</div>
-        <div class="toast-message">Your reservation has been successfully submitted. Check your phone for confirmation.</div>
+        <div class="toast-title">Booking Confirmed!</div>
+        <div class="toast-message">Your reservation has been successfully submitted.</div>
     </div>
 
-    <!-- ==========================================
-         SECRET ADMIN ACCESS MODAL (Hidden)
-         ========================================== -->
+    <!-- Admin Modal -->
     <div id="secret-admin-modal" class="secret-modal">
         <div class="secret-modal-content">
             <button class="secret-close-btn" onclick="toggleSecretModal(false)">&times;</button>
-            <div class="secret-lock-icon">🔐</div>
+            <div class="secret-lock-icon">🔒</div>
             <h2>SECURE TERMINAL</h2>
             <p>Authorized Personnel Only. Enterprise Decryption Required.</p>
             <div class="secret-input-wrapper">
                 <input type="password" id="admin-passcode" placeholder="Enter Access Code..." autocomplete="off" onkeydown="checkAdminKey(event)">
                 <button onclick="verifyAdminPasscode()" class="btn-verify">DECRYPT</button>
             </div>
-            <p class="error-msg" id="secret-error">⛔ Access Denied. Signature mismatch.</p>
+            <p class="error-msg" id="secret-error">Access Denied. Signature mismatch.</p>
             <p class="secret-hint">Protocol: QUICKCUTS-OPS-v2.1</p>
         </div>
     </div>
 
-    <!-- ==========================================
-         ALL JAVASCRIPT
-         ========================================== -->
     <script>
-        // ===== BACKGROUND PARTICLES =====
-        (function createParticles() {
-            const container = document.getElementById('particles');
-            for (let i = 0; i < 50; i++) {
-                const span = document.createElement('span');
-                span.style.left = Math.random() * 100 + '%';
-                span.style.animationDuration = (Math.random() * 15 + 10) + 's';
-                span.style.animationDelay = (Math.random() * 10) + 's';
-                span.style.width = span.style.height = (Math.random() * 3 + 1) + 'px';
-                container.appendChild(span);
-            }
-        })();
-
-        // ===== NAVBAR SCROLL EFFECT =====
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            navbar.classList.toggle('scrolled', window.scrollY > 50);
-        });
-
-        // ===== MOBILE MENU =====
-        const mobileBtn = document.getElementById('mobileMenuBtn');
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const navLinks = document.getElementById('navLinks');
-
-        mobileBtn.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
-
-        // Close menu on link click
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-            });
-        });
-
-        // ===== SCROLL ANIMATIONS =====
-        const animateElements = document.querySelectorAll('.animate-on-scroll');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry, index) => {
-                if (entry.isIntersecting) {
-                    setTimeout(() => {
-                        entry.target.classList.add('visible');
-                    }, index * 100);
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1 });
-
-        animateElements.forEach(el => observer.observe(el));
-
-        // ===== DATE PICKER: Disable past dates =====
-        const dateInput = document.getElementById('appointment-date');
-        if (dateInput) {
-            const today = new Date().toISOString().split('T')[0];
-            dateInput.setAttribute('min', today);
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => { navLinks.classList.toggle('active'); });
         }
 
-        // ===== BOOKING FORM SUBMISSION =====
+        // Date Min
+        const dateInput = document.getElementById('appointment-date');
+        if (dateInput) {
+            dateInput.setAttribute('min', new Date().toISOString().split('T')[0]);
+        }
+
+        // Booking
         const bookingForm = document.getElementById('bookingForm');
         const toast = document.getElementById('toast');
+        if (bookingForm) {
+            bookingForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                const booking = {};
+                formData.forEach((value, key) => { booking[key] = value; });
+                booking.id = 'QC-' + (Math.floor(Math.random() * 9000) + 1000);
+                
+                const bookings = JSON.parse(localStorage.getItem('quickcuts_bookings') || '[]');
+                bookings.push(booking);
+                localStorage.setItem('quickcuts_bookings', JSON.stringify(bookings));
 
-        bookingForm.addEventListener('submit', function(e) {
-            e.preventDefault();
+                if (toast) {
+                    toast.classList.add('show');
+                    setTimeout(() => toast.classList.remove('show'), 5000);
+                }
+                this.reset();
+            });
+        }
 
-            // Collect form data
-            const formData = new FormData(this);
-            const booking = {};
-            formData.forEach((value, key) => { booking[key] = value; });
-
-            // Generate booking ID
-            booking.id = 'QC-' + (Math.floor(Math.random() * 9000) + 1000);
-            booking.status = 'Pending';
-            booking.timestamp = new Date().toISOString();
-
-            // Save to localStorage
-            const bookings = JSON.parse(localStorage.getItem('quickcuts_bookings') || '[]');
-            bookings.push(booking);
-            localStorage.setItem('quickcuts_bookings', JSON.stringify(bookings));
-
-            // Show toast notification
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 5000);
-
-            // Reset form
-            this.reset();
-        });
-
-        // ===== SECRET ADMIN MODAL LOGIC =====
+        // Admin Modal
         const secretModal = document.getElementById('secret-admin-modal');
         const passcodeField = document.getElementById('admin-passcode');
         const errorMsg = document.getElementById('secret-error');
-
-        // Access passcode (Change this to any secure key you want)
         const SECRET_KEY = "cuts2026";
 
-        // Trigger 1: Keyboard Shortcut  Ctrl + Shift + A
         document.addEventListener('keydown', function(e) {
-            if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
-                e.preventDefault();
-                toggleSecretModal(true);
-            }
-            // Also allow Escape to close
-            if (e.key === 'Escape') {
-                toggleSecretModal(false);
-            }
+            if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') { e.preventDefault(); toggleSecretModal(true); }
+            if (e.key === 'Escape') { toggleSecretModal(false); }
         });
 
-        // Trigger 2: Triple-click the logo
         const logo = document.getElementById('main-logo');
-        let logoClickCount = 0;
-        let logoClickTimer = null;
-
-        logo.addEventListener('click', () => {
-            logoClickCount++;
-            clearTimeout(logoClickTimer);
-            logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 800);
-
-            if (logoClickCount >= 3) {
-                toggleSecretModal(true);
-                logoClickCount = 0;
-            }
-        });
+        if (logo) {
+            let logoClickCount = 0; let logoClickTimer = null;
+            logo.addEventListener('click', () => {
+                logoClickCount++;
+                clearTimeout(logoClickTimer);
+                logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 800);
+                if (logoClickCount >= 3) { toggleSecretModal(true); logoClickCount = 0; }
+            });
+        }
 
         function toggleSecretModal(show) {
+            if (!secretModal) return;
             secretModal.style.display = show ? 'flex' : 'none';
-            if (show) {
-                passcodeField.value = '';
-                errorMsg.style.display = 'none';
-                setTimeout(() => passcodeField.focus(), 150);
-            }
+            if (show) { passcodeField.value = ''; errorMsg.style.display = 'none'; setTimeout(() => passcodeField.focus(), 150); }
         }
-
-        function checkAdminKey(event) {
-            if (event.key === 'Enter') verifyAdminPasscode();
-        }
-
+        function checkAdminKey(event) { if (event.key === 'Enter') verifyAdminPasscode(); }
         function verifyAdminPasscode() {
-            if (passcodeField.value === SECRET_KEY) {
-                window.location.href = "admin.html";
-            } else {
-                errorMsg.style.display = 'block';
-                passcodeField.value = '';
-                passcodeField.focus();
-            }
+            if (passcodeField.value === SECRET_KEY) { window.location.href = "admin.html"; }
+            else { errorMsg.style.display = 'block'; passcodeField.value = ''; passcodeField.focus(); }
         }
     </script>
 </body>
